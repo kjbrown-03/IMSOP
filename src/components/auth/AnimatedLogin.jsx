@@ -43,7 +43,10 @@ const OAUTH_ERROR_KEYS = {
 const ROLE_IMAGES = {
   PATIENT: '/patient-login.jpg',
   SPECIALISTE: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80',
-  MEDECIN_LOCAL: '/medecin-login.png',
+  // Un médecin âgé, à la demande de l'auteur : le médecin traitant est le
+  // praticien de famille, l'âge y parle de confiance. Photo de Nappy, licence
+  // Unsplash (usage commercial libre). https://unsplash.com/photos/K6cnVC_0RuY
+  MEDECIN_LOCAL: '/medecin-traitant-login.jpg',
   // Image générée (Gemini) à la demande de l'auteur : un tradipraticien dans son
   // décor, pas un médecin en blouse. Aucune personne réelle n'y est représentée.
   TRADIPRATICIEN: '/tradipraticien-login.jpg',
