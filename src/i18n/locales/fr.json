@@ -791,22 +791,25 @@
       }
     },
     "prisesEnCharge": {
-      "titre": "Prises en charge des tradipraticiens",
-      "sousTitre": "Un tradipraticien demande à ajouter des maladies à sa fiche d'annuaire. Accepter les y inscrit aussitôt : l'annuaire lui adressera des patients pour ces maladies.",
+      "titre": "Prises en charge",
+      "sousTitre": "Un tradipraticien ou un médecin traitant demande à ajouter des maladies ou des spécialités à sa fiche d'annuaire. Sa demande est partie au comité scientifique : enregistrez ici la décision que le comité vous transmet. Une acceptation inscrit aussitôt ces maladies sur la fiche, et le praticien est prévenu dans les deux cas.",
       "vide": "Aucune demande ici.",
       "deposeeLe": "déposée le {{date}}",
       "traiteeLe": "Traitée le {{date}}.",
       "actuelles": "Déjà prises en charge",
       "demandees": "Demandées",
       "motif": "Explication du praticien",
-      "accepter": "Accepter et ajouter",
-      "refuser": "Refuser",
-      "motifRefus": "Motif du refus (le praticien le lira)",
+      "accepter": "Le comité accepte : ajouter",
+      "refuser": "Le comité refuse",
+      "motifRefus": "Motif du refus donné par le comité (le praticien le lira)",
       "confirmerRefus": "Confirmer le refus",
       "refuseeCar": "Refusée :",
       "erreurChargement": "Les demandes n'ont pas pu être chargées.",
       "erreurDecision": "La décision n'a pas pu être enregistrée.",
-      "erreurPiece": "Le justificatif n'a pas pu être ouvert."
+      "erreurPiece": "Le justificatif n'a pas pu être ouvert.",
+      "enAttenteComite": "En attente de la décision du comité scientifique",
+      "tradipraticien": "Tradipraticien",
+      "medecin": "Médecin traitant"
     }
   },
   "specialiste": {
@@ -1211,7 +1214,7 @@
       },
       "PRISE_EN_CHARGE_TRAITEE": {
         "title": "Votre demande a été examinée",
-        "preview": "Consultez la décision dans votre fiche d'annuaire."
+        "preview": "Le comité scientifique a rendu sa décision : consultez-la dans votre fiche d'annuaire."
       }
     },
     "activer": "Activer les notifications",
@@ -1676,10 +1679,10 @@
     },
     "priseEnCharge": {
       "titre": "Maladies prises en charge",
-      "aide": "C'est sur cette liste que l'annuaire vous propose aux patients. Pour y ajouter une maladie, adressez une demande à la coordination avec vos justificatifs : elle l'ajoute dès qu'elle l'accepte.",
+      "aide": "C'est sur cette liste que l'annuaire vous propose aux patients. Pour y ajouter une maladie, adressez une demande avec vos justificatifs : le comité scientifique l'examine, et la coordination vous transmet sa décision.",
       "aucune": "Aucune maladie enregistrée pour le moment.",
       "demander": "Demander à prendre en charge une autre maladie",
-      "enCours": "Demande envoyée le {{date}} ({{liste}}) : en attente de la coordination. Vous serez prévenu de sa décision.",
+      "enCours": "Demande envoyée le {{date}} ({{liste}}) : en cours d'examen par le comité scientifique. La coordination vous transmettra sa décision.",
       "choix": "Maladies que vous souhaitez ajouter",
       "motif": "Expliquez votre expérience de ces maladies",
       "motifExemple": "Depuis combien de temps vous les soignez, auprès de qui vous avez appris, ce que disent vos justificatifs…",
@@ -1699,7 +1702,17 @@
       "erreurPieces": "Joignez au moins un justificatif.",
       "erreurFormat": "Format non accepté : PDF, JPEG, PNG ou WebP uniquement.",
       "erreurTaille": "Un fichier dépasse 10 Mo.",
-      "erreurEnvoi": "La demande n'a pas pu être envoyée."
+      "erreurEnvoi": "La demande n'a pas pu être envoyée.",
+      "medecin": {
+        "titre": "Spécialités pour l'annuaire",
+        "aide": "C'est sur cette liste que l'annuaire vous propose aux patients. Pour y ajouter une spécialité, adressez une demande avec vos justificatifs : le comité scientifique l'examine, et la coordination vous transmet sa décision.",
+        "aucune": "Aucune spécialité enregistrée pour le moment.",
+        "demander": "Demander à prendre en charge une autre spécialité",
+        "choix": "Spécialités que vous souhaitez ajouter",
+        "motif": "Expliquez votre formation et votre pratique dans ces spécialités",
+        "motifExemple": "Diplôme ou attestation de spécialité, années de pratique, établissement où vous l'exercez…",
+        "erreurChoix": "Choisissez au moins une spécialité."
+      }
     }
   },
   "candidature": {

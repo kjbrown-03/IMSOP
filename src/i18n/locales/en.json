@@ -791,22 +791,25 @@
       }
     },
     "prisesEnCharge": {
-      "titre": "Traditional practitioners: conditions treated",
-      "sousTitre": "A traditional practitioner asks to add conditions to their directory listing. Accepting adds them immediately: the directory will send patients for these conditions.",
+      "titre": "Scope of practice requests",
+      "sousTitre": "A traditional practitioner or a treating doctor asks to add conditions or specialties to their directory listing. The request has gone to the scientific committee: record here the decision the committee sends you. Acceptance adds them to the listing at once, and the practitioner is notified either way.",
       "vide": "No request here.",
       "deposeeLe": "submitted on {{date}}",
       "traiteeLe": "Reviewed on {{date}}.",
       "actuelles": "Already treated",
       "demandees": "Requested",
       "motif": "Practitioner's explanation",
-      "accepter": "Accept and add",
-      "refuser": "Decline",
-      "motifRefus": "Reason for declining (the practitioner will read it)",
+      "accepter": "Committee accepts: add",
+      "refuser": "Committee declines",
+      "motifRefus": "Reason given by the committee (the practitioner will read it)",
       "confirmerRefus": "Confirm decline",
       "refuseeCar": "Declined:",
       "erreurChargement": "Requests could not be loaded.",
       "erreurDecision": "The decision could not be saved.",
-      "erreurPiece": "The document could not be opened."
+      "erreurPiece": "The document could not be opened.",
+      "enAttenteComite": "Awaiting the scientific committee's decision",
+      "tradipraticien": "Traditional practitioner",
+      "medecin": "Treating doctor"
     }
   },
   "specialiste": {
@@ -1211,7 +1214,7 @@
       },
       "PRISE_EN_CHARGE_TRAITEE": {
         "title": "Your request has been reviewed",
-        "preview": "See the decision in your directory listing."
+        "preview": "The scientific committee has decided: see the decision in your directory listing."
       }
     },
     "activer": "Turn on notifications",
@@ -1676,10 +1679,10 @@
     },
     "priseEnCharge": {
       "titre": "Conditions you treat",
-      "aide": "The directory recommends you to patients based on this list. To add a condition, send a request with supporting documents to the coordination team: it is added as soon as they accept it.",
+      "aide": "The directory proposes you to patients based on this list. To add a condition, send a request with your supporting documents: the scientific committee reviews it, and the coordination team passes on its decision.",
       "aucune": "No condition recorded yet.",
       "demander": "Request to treat another condition",
-      "enCours": "Request sent on {{date}} ({{liste}}): awaiting the coordination team. You will be notified of their decision.",
+      "enCours": "Request sent on {{date}} ({{liste}}): under review by the scientific committee. The coordination team will pass on its decision.",
       "choix": "Conditions you want to add",
       "motif": "Describe your experience with these conditions",
       "motifExemple": "How long you have treated them, who trained you, what your documents show…",
@@ -1699,7 +1702,17 @@
       "erreurPieces": "Attach at least one supporting document.",
       "erreurFormat": "Format not accepted: PDF, JPEG, PNG or WebP only.",
       "erreurTaille": "A file is larger than 10 MB.",
-      "erreurEnvoi": "The request could not be sent."
+      "erreurEnvoi": "The request could not be sent.",
+      "medecin": {
+        "titre": "Directory specialties",
+        "aide": "The directory proposes you to patients based on this list. To add a specialty, send a request with your supporting documents: the scientific committee reviews it, and the coordination team passes on its decision.",
+        "aucune": "No specialty recorded yet.",
+        "demander": "Request another specialty",
+        "choix": "Specialties you would like to add",
+        "motif": "Describe your training and practice in these specialties",
+        "motifExemple": "Specialty diploma or certificate, years of practice, facility where you practise…",
+        "erreurChoix": "Choose at least one specialty."
+      }
     }
   },
   "candidature": {

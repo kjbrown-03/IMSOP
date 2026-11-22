@@ -505,16 +505,21 @@ async function mettreAJourAnnuaire(req, res) {
   // c'est la vérification de son numéro d'ordre qui fonde la confiance que la
   // plateforme engage
   // au patient.
-  // Le tradipraticien ne modifie pas ce qu'il soigne : il le demande à la
-  // coordination, justificatifs à l'appui (prisesEnCharge.controller). Le
-  // renvoi de la liste à l'identique reste accepté, pour qu'un ancien écran
+  // Ni le tradipraticien ni le médecin traitant ne modifient ce qu'ils
+  // prennent en charge : ils le demandent au comité scientifique,
+  // justificatifs à l'appui (prisesEnCharge.controller). Le médecin cochait
+  // jusqu'ici ses spécialités librement, et l'annuaire l'adressait aussitôt à
+  // des patients pour des spécialités que personne n'avait vérifiées. Le renvoi
+  // de la liste à l'identique reste accepté, pour qu'un écran resté en cache
   // qui l'envoie encore ne casse pas l'enregistrement du reste.
-  if (annuaireSpecialites !== undefined && req.userRole === 'TRADIPRATICIEN') {
+  if (annuaireSpecialites !== undefined) {
     const memes = annuaireSpecialites.length === medecin.annuaireSpecialites.length
       && annuaireSpecialites.every((s) => medecin.annuaireSpecialites.includes(s))
     if (!memes) {
       return res.status(403).json({
-        message: 'Les maladies prises en charge se modifient sur demande à la coordination, avec justificatifs.',
+        message: req.userRole === 'TRADIPRATICIEN'
+          ? 'Les maladies prises en charge se modifient sur demande au comité scientifique, avec justificatifs.'
+          : 'Les spécialités se modifient sur demande au comité scientifique, avec justificatifs.',
       })
     }
   }

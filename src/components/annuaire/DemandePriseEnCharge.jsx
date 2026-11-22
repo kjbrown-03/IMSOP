@@ -15,13 +15,18 @@ const PASTILLE = {
 }
 
 /**
- * Ce que soigne le tradipraticien, en lecture seule, et la demande d'ajout à la
- * coordination. Il ne coche plus ses maladies lui-même : l'annuaire le propose
- * à des inconnus sur la foi de cette liste, c'est la coordination qui en
- * répond.
+ * Ce que soigne le praticien, en lecture seule, et la demande d'ajout au comité
+ * scientifique. Ni le tradipraticien ni le médecin traitant ne cochent plus
+ * leur liste eux-mêmes : l'annuaire les propose à des inconnus sur sa foi. Le
+ * comité décide, la coordination enregistre sa décision.
+ *
+ * « Maladies » pour le tradipraticien, « spécialités » pour le médecin : le
+ * mot de chacun, sur la même liste.
  */
-export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpecialites }) {
+export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpecialites, traditionnel = true }) {
   const { t, i18n } = useTranslation()
+  // Les textes propres au médecin vivent sous `medecin.*` ; les autres sont communs.
+  const tx = (cle, opts) => t(`annuaire.priseEnCharge.${!traditionnel && ['titre', 'aide', 'aucune', 'demander', 'choix', 'motif', 'motifExemple', 'erreurChoix'].includes(cle) ? `medecin.${cle}` : cle}`, opts)
   const [demandes, setDemandes] = useState(null)
   const [choix, setChoix] = useState([])
   const [motif, setMotif] = useState('')
@@ -52,8 +57,8 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
     // Contrôlé avant l'envoi : un fichier refusé par le serveur ferait perdre
     // tout le formulaire sur une connexion lente.
     for (const f of nouveaux) {
-      if (!TYPES.includes(f.type)) return setErreur(t('annuaire.priseEnCharge.erreurFormat'))
-      if (f.size > MAX_OCTETS) return setErreur(t('annuaire.priseEnCharge.erreurTaille'))
+      if (!TYPES.includes(f.type)) return setErreur(tx('erreurFormat'))
+      if (f.size > MAX_OCTETS) return setErreur(tx('erreurTaille'))
     }
     setPieces((p) => [...p, ...nouveaux].slice(0, MAX_PIECES))
   }
@@ -61,9 +66,9 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
   async function envoyer(e) {
     e.preventDefault()
     setErreur(null)
-    if (choix.length === 0) return setErreur(t('annuaire.priseEnCharge.erreurChoix'))
-    if (motif.trim().length < 10) return setErreur(t('annuaire.priseEnCharge.erreurMotif'))
-    if (pieces.length === 0) return setErreur(t('annuaire.priseEnCharge.erreurPieces'))
+    if (choix.length === 0) return setErreur(tx('erreurChoix'))
+    if (motif.trim().length < 10) return setErreur(tx('erreurMotif'))
+    if (pieces.length === 0) return setErreur(tx('erreurPieces'))
     const corps = new FormData()
     choix.forEach((s) => corps.append('specialites', s))
     corps.append('motif', motif.trim())
@@ -77,7 +82,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
       setOuvert(false)
       await charger()
     } catch (err) {
-      setErreur(err.response?.data?.message || t('annuaire.priseEnCharge.erreurEnvoi'))
+      setErreur(err.response?.data?.message || tx('erreurEnvoi'))
     } finally {
       setEnvoi(false)
     }
@@ -85,11 +90,11 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
 
   return (
     <section className="glass-card rounded-2xl p-5 flex flex-col gap-4">
-      <h2 className="font-semibold text-slate-900 dark:text-white">{t('annuaire.priseEnCharge.titre')}</h2>
-      <p className="text-sm text-slate-500 dark:text-neutral-400">{t('annuaire.priseEnCharge.aide')}</p>
+      <h2 className="font-semibold text-slate-900 dark:text-white">{tx('titre')}</h2>
+      <p className="text-sm text-slate-500 dark:text-neutral-400">{tx('aide')}</p>
 
       {specialitesActuelles.length === 0 ? (
-        <p className="text-sm italic text-slate-500 dark:text-neutral-400">{t('annuaire.priseEnCharge.aucune')}</p>
+        <p className="text-sm italic text-slate-500 dark:text-neutral-400">{tx('aucune')}</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {specialitesActuelles.map((cle) => (
@@ -104,7 +109,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
         <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 text-sm px-4 py-3 flex gap-2 items-start">
           <Clock className="w-4 h-4 mt-0.5 shrink-0" />
           <span>
-            {t('annuaire.priseEnCharge.enCours', {
+            {tx('enCours', {
               date: date(enAttente.createdAt),
               liste: enAttente.specialites.map((s) => t(`annuaire.specialites.${s}`)).join(', '),
             })}
@@ -116,7 +121,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
           onClick={() => setOuvert(true)}
           className="self-start inline-flex items-center gap-2 rounded-full border border-primary-600 text-primary-700 dark:text-primary-300 px-4 py-2 text-sm font-semibold hover:bg-primary-50 dark:hover:bg-primary-950/30"
         >
-          <Send className="w-4 h-4" /> {t('annuaire.priseEnCharge.demander')}
+          <Send className="w-4 h-4" /> {tx('demander')}
         </button>
       ) : null}
 
@@ -127,7 +132,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
       {ouvert && !enAttente && (
         <div className="border-t border-slate-200/70 dark:border-neutral-700/70 pt-4 flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">{t('annuaire.priseEnCharge.choix')}</span>
+            <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">{tx('choix')}</span>
             <div className="flex flex-wrap gap-2">
               {disponibles.map((cle) => {
                 const actif = choix.includes(cle)
@@ -151,20 +156,20 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
           </div>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">{t('annuaire.priseEnCharge.motif')}</span>
+            <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">{tx('motif')}</span>
             <textarea
               value={motif}
               onChange={(e) => setMotif(e.target.value)}
               rows={3}
               maxLength={1000}
-              placeholder={t('annuaire.priseEnCharge.motifExemple')}
+              placeholder={tx('motifExemple')}
               className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-transparent px-3 py-2 text-slate-900 dark:text-white resize-y"
             />
           </label>
 
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">{t('annuaire.priseEnCharge.pieces')}</span>
-            <span className="text-xs text-slate-500 dark:text-neutral-400">{t('annuaire.priseEnCharge.piecesAide')}</span>
+            <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">{tx('pieces')}</span>
+            <span className="text-xs text-slate-500 dark:text-neutral-400">{tx('piecesAide')}</span>
             {pieces.length > 0 && (
               <ul className="flex flex-col gap-1">
                 {pieces.map((f, i) => (
@@ -176,7 +181,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
                       onClick={() => setPieces((p) => p.filter((_, j) => j !== i))}
                       className="ml-auto text-xs text-rose-600 hover:underline"
                     >
-                      {t('annuaire.priseEnCharge.retirer')}
+                      {tx('retirer')}
                     </button>
                   </li>
                 ))}
@@ -184,7 +189,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
             )}
             {pieces.length < MAX_PIECES && (
               <label className="self-start inline-flex items-center gap-2 cursor-pointer rounded-lg border border-dashed border-slate-300 dark:border-neutral-600 px-3 py-2 text-sm text-slate-600 dark:text-neutral-300 hover:border-primary-400">
-                <Paperclip className="w-4 h-4" /> {t('annuaire.priseEnCharge.ajouterPiece')}
+                <Paperclip className="w-4 h-4" /> {tx('ajouterPiece')}
                 <input type="file" accept={TYPES.join(',')} multiple onChange={ajouterPieces} className="sr-only" />
               </label>
             )}
@@ -200,7 +205,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
               className="inline-flex items-center gap-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 text-sm font-bold disabled:opacity-60"
             >
               {envoi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-              {t('annuaire.priseEnCharge.envoyer')}
+              {tx('envoyer')}
             </button>
             <button type="button" onClick={() => { setOuvert(false); setErreur(null) }} className="text-sm text-slate-500 hover:underline">
               {t('common.cancel')}
@@ -212,7 +217,7 @@ export default function DemandePriseEnCharge({ specialitesActuelles, toutesSpeci
       {demandes?.some((d) => d.statut !== 'EN_ATTENTE') && (
         <div className="border-t border-slate-200/70 dark:border-neutral-700/70 pt-4 flex flex-col gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-neutral-500">
-            {t('annuaire.priseEnCharge.historique')}
+            {tx('historique')}
           </span>
           {demandes.filter((d) => d.statut !== 'EN_ATTENTE').map((d) => {
             const { icone: Icone, classe } = PASTILLE[d.statut]

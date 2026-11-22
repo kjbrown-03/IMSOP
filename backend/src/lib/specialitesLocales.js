@@ -31,8 +31,35 @@ const SPECIALITES_LOCALES = [
   'infectiologie',
 ]
 
+// Libellés français, pour les seuls écrits du serveur : le courriel au comité
+// scientifique, qui n'a pas de compte et lit tout dans sa boîte. Les écrans,
+// eux, traduisent les clés (src/i18n). À tenir en accord avec fr.json.
+const LIBELLES_SPECIALITES_LOCALES = {
+  medecine_generale: 'Médecine générale',
+  pediatrie: 'Pédiatrie',
+  gynecologie: 'Gynécologie',
+  cardiologie: 'Cardiologie',
+  dermatologie: 'Dermatologie',
+  orl: 'ORL',
+  ophtalmologie: 'Ophtalmologie',
+  dentaire: 'Dentaire',
+  psychiatrie: 'Psychiatrie',
+  orthopedie: 'Orthopédie',
+  gastroenterologie: 'Gastro-entérologie',
+  pneumologie: 'Pneumologie',
+  nephrologie: 'Néphrologie',
+  urologie: 'Urologie',
+  neurologie: 'Neurologie',
+  oncologie: 'Oncologie',
+  rhumatologie: 'Rhumatologie',
+  endocrinologie: 'Endocrinologie / Diabète',
+  infectiologie: 'Infectiologie',
+}
+
+const libelleSpecialiteLocale = (cle) => LIBELLES_SPECIALITES_LOCALES[cle] || cle
+
 function estSpecialiteLocale(cle) {
   return SPECIALITES_LOCALES.includes(cle)
 }
 
-module.exports = { SPECIALITES_LOCALES, estSpecialiteLocale }
+module.exports = { SPECIALITES_LOCALES, LIBELLES_SPECIALITES_LOCALES, libelleSpecialiteLocale, estSpecialiteLocale }

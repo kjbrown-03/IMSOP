@@ -13,9 +13,20 @@ s3.getObjectStream = async (cle) => {
   return { body: Readable.from([corps]), contentType: 'application/pdf', contentLength: corps.length }
 }
 
+// Le comité scientifique n'a pas de compte : il reçoit chaque demande par
+// courriel. On garde ce qui part pour le relire. Remplacé AVANT de charger
+// l'application : notificationService garde sa propre référence à sendMail.
+const mailer = require('../src/lib/mailer')
+const env = require('../src/config/env')
+let courriels = []
+mailer.sendMail = async (m) => { courriels.push(m); return { skipped: true } }
+const COMITE = ['comite-a@imsop.test', 'comite-b@imsop.test']
+env.comite.emails = [...COMITE]
+test.beforeEach(() => { courriels = [] })
+
 const { api, entete } = require('./helpers/http')
 const { prisma, viderBase, fermerBase } = require('./helpers/db')
-const { creerMedecinLocal, creerCoordinateur } = require('./helpers/factories')
+const { creerMedecinLocal, creerCoordinateur, creerPatient } = require('./helpers/factories')
 
 test.beforeEach(viderBase)
 test.after(fermerBase)
@@ -88,12 +99,83 @@ test("le tradipraticien ne modifie pas ses années d'expérience", async () => {
   assert.equal(conv.status, 200)
 })
 
-test('le médecin conventionnel garde la main sur ses spécialités', async () => {
-  const { user, medecinLocal } = await creerMedecinLocal()
-  const res = await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(user))
-    .send({ annuaireVisible: false, annuaireSpecialites: ['pediatrie'] })
-  assert.equal(res.status, 200)
-  assert.deepEqual(await specialitesDe(medecinLocal), ['pediatrie'])
+test('le médecin traitant ne coche plus seul ses spécialités', async () => {
+  const { user, medecinLocal } = await creerMedecinLocal({ annuaireSpecialites: ['medecine_generale'] })
+  const auth = entete(user)
+  const ajout = await api().put('/api/annuaire/medecin/moi').set('Authorization', auth)
+    .send({ annuaireVisible: false, annuaireSpecialites: ['medecine_generale', 'pediatrie'] })
+  assert.equal(ajout.status, 403)
+  assert.match(ajout.body.message, /comité scientifique/)
+  assert.deepEqual(await specialitesDe(medecinLocal), ['medecine_generale'])
+
+  // Le renvoi à l'identique d'un écran resté en cache n'empêche pas d'enregistrer le reste.
+  const identique = await api().put('/api/annuaire/medecin/moi').set('Authorization', auth)
+    .send({ annuaireVisible: false, annuaireSpecialites: ['medecine_generale'], quartier: 'Akwa' })
+  assert.equal(identique.status, 200)
+  assert.equal(identique.body.quartier, 'Akwa')
+})
+
+test('la demande part au comité scientifique, pas à la coordination', async () => {
+  const { user } = await tradipraticien()
+  const coord = await creerCoordinateur()
+  const depot = await demander(user, { specialites: ['dermatologie'], pieces: 2 })
+  assert.equal(depot.status, 201)
+
+  const auComite = courriels.filter((m) => COMITE.includes(m.to))
+  assert.equal(auComite.length, 2, 'un courriel par membre du comité')
+  for (const m of auComite) {
+    assert.match(m.subject, /tradipraticien/)
+    assert.match(m.text, /Dermatologie/, 'libellé lisible, pas la clé')
+    assert.match(m.text, /Médecine générale/, 'ce qu\'il soigne déjà')
+    assert.match(m.text, /quinze ans/, 'son explication')
+    assert.match(m.text, /coordination/, 'à qui répondre')
+    assert.equal(m.attachments.length, 2, 'justificatifs joints')
+  }
+
+  // Le comité répond à la coordination hors plateforme : elle n'est pas
+  // alertée au dépôt, mais retrouve la demande dans son écran.
+  assert.equal(await prisma.notification.count({ where: { userId: coord.id } }), 0)
+  assert.equal(courriels.filter((m) => m.to === coord.email).length, 0)
+  const file = await api().get('/api/prises-en-charge').set('Authorization', entete(coord))
+  assert.equal(file.body.length, 1)
+  assert.equal(file.body[0].medecinLocal.user.role, 'TRADIPRATICIEN')
+})
+
+test('le médecin traitant passe par le même circuit', async () => {
+  const { user, medecinLocal } = await creerMedecinLocal({ annuaireSpecialites: ['medecine_generale'] })
+  const coord = await creerCoordinateur()
+  const depot = await demander(user, { specialites: ['pediatrie'] })
+  assert.equal(depot.status, 201)
+  const auComite = courriels.filter((m) => COMITE.includes(m.to))
+  assert.equal(auComite.length, 2)
+  assert.match(auComite[0].subject, /médecin traitant/)
+  assert.match(auComite[0].text, /Pédiatrie/)
+
+  assert.equal((await api().get('/api/prises-en-charge/moi').set('Authorization', entete(user))).body.length, 1)
+  const piece = await api().get(`/api/prises-en-charge/pieces/${depot.body.pieces[0].id}`).set('Authorization', entete(user))
+  assert.equal(piece.status, 200)
+
+  // La coordination enregistre la décision du comité ; le médecin en est prévenu.
+  await api().post(`/api/prises-en-charge/${depot.body.id}/decision`).set('Authorization', entete(coord))
+    .send({ decision: 'ACCEPTEE' }).expect(200)
+  assert.deepEqual((await specialitesDe(medecinLocal)).sort(), ['medecine_generale', 'pediatrie'])
+  const notif = await prisma.notification.findFirst({ where: { userId: user.id, type: 'PRISE_EN_CHARGE_TRAITEE' } })
+  assert.ok(notif)
+  const avis = courriels.find((m) => m.to === user.email)
+  assert.ok(avis, 'le médecin reçoit la décision')
+  assert.match(avis.text, /comité scientifique/)
+  assert.match(avis.text, /spécialités/)
+})
+
+test('sans comité configuré, la demande est enregistrée quand même', async () => {
+  const { user } = await tradipraticien()
+  env.comite.emails = []
+  try {
+    assert.equal((await demander(user)).status, 201)
+    assert.equal(courriels.length, 0)
+  } finally {
+    env.comite.emails = [...COMITE]
+  }
 })
 
 test('une demande sans justificatif ou sans motif est refusée', async () => {
@@ -105,7 +187,7 @@ test('une demande sans justificatif ou sans motif est refusée', async () => {
   assert.equal(await prisma.demandePriseEnCharge.count(), 0)
 })
 
-test('acceptée par la coordination, la demande ajoute les maladies à la fiche', async () => {
+test('acceptée par le comité, enregistrée par la coordination, la demande ajoute les maladies à la fiche', async () => {
   const { user, medecinLocal } = await tradipraticien()
   const coord = await creerCoordinateur()
 
@@ -168,13 +250,16 @@ test('cloisonnement : ni un confrère ni un médecin ne voient ou ne tranchent',
   const { user: a } = await tradipraticien()
   const { user: b } = await tradipraticien()
   const { user: medecin } = await creerMedecinLocal()
+  const { user: patient } = await creerPatient()
   const { body: d } = await demander(a)
 
   assert.equal((await api().get(`/api/prises-en-charge/pieces/${d.pieces[0].id}`).set('Authorization', entete(b))).status, 404)
   assert.equal((await api().get('/api/prises-en-charge/moi').set('Authorization', entete(b))).body.length, 0)
   assert.equal((await api().get('/api/prises-en-charge').set('Authorization', entete(a))).status, 403)
   assert.equal((await api().post(`/api/prises-en-charge/${d.id}/decision`).set('Authorization', entete(a)).send({ decision: 'ACCEPTEE' })).status, 403)
-  assert.equal((await demander(medecin)).status, 403)
+  assert.equal((await api().get(`/api/prises-en-charge/pieces/${d.pieces[0].id}`).set('Authorization', entete(medecin))).status, 404)
+  assert.equal((await api().get('/api/prises-en-charge').set('Authorization', entete(medecin))).status, 403)
+  assert.equal((await demander(patient)).status, 403)
 })
 
 test('le tradipraticien change son numéro de téléphone, et lui seul', async () => {

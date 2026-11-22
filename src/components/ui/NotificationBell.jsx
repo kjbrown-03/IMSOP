@@ -59,8 +59,12 @@ function linkFor(notification, role) {
 
   // Sans dossier : la demande vit dans l'écran qui la traite, ou dans la fiche
   // d'annuaire du praticien.
+  // PRISE_EN_CHARGE_DEMANDEE n'est plus émise (la demande part au comité),
+  // mais les anciennes restent dans les cloches des coordinateurs.
   if (notification.type === 'PRISE_EN_CHARGE_DEMANDEE') return '/coordinateur/prises-en-charge'
-  if (notification.type === 'PRISE_EN_CHARGE_TRAITEE') return '/tradipraticien/annuaire'
+  if (notification.type === 'PRISE_EN_CHARGE_TRAITEE') {
+    return role === 'MEDECIN_LOCAL' ? '/medecin/annuaire' : '/tradipraticien/annuaire'
+  }
 
   if (!notification.dossierId) return null
   if (notification.type === 'MESSAGE_RECU') {

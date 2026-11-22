@@ -394,11 +394,11 @@ describe('Annuaire — réglages du médecin', () => {
   after(fermerBase)
 
   test('un médecin habilité peut se rendre visible avec un pays CEMAC et des spécialités', async () => {
-    const { user } = await f.creerMedecinLocal()
+    const { user } = await f.creerMedecinLocal({ annuaireSpecialites: ['medecine_generale', 'pediatrie'] })
     const res = await api()
       .put('/api/annuaire/medecin/moi')
       .set('Authorization', entete(user))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale', 'pediatrie'], pays: 'cm', ville: 'Douala', quartier: 'Logpom' })
+      .send({ annuaireVisible: true, pays: 'cm', ville: 'Douala', quartier: 'Logpom' })
       .expect(200)
     assert.equal(res.body.annuaireVisible, true)
     assert.deepEqual(res.body.annuaireSpecialites, ['medecine_generale', 'pediatrie'])
@@ -411,39 +411,39 @@ describe('Annuaire — réglages du médecin', () => {
       .send({ annuaireVisible: true, annuaireSpecialites: [] }).expect(400)
     // Un pays hors zone saisi à l'inscription (texte libre) ne suffit pas :
     // il faut choisir un code CEMAC. « CM » en majuscules, lui, est accepté.
-    const { medecinLocal } = await f.creerMedecinLocal()
+    const { medecinLocal } = await f.creerMedecinLocal({ annuaireSpecialites: ['medecine_generale'] })
     await prisma.medecinLocal.update({ where: { id: medecinLocal.id }, data: { pays: 'France' } })
     const horsZone = await prisma.user.findUnique({ where: { id: medecinLocal.userId } })
     const r = await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(horsZone))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale'] }).expect(400)
+      .send({ annuaireVisible: true }).expect(400)
     assert.match(r.body.message, /CEMAC/)
 
-    const { user: nonHabilite } = await f.creerMedecinLocal({ verificationStatus: 'EN_VERIFICATION' })
+    const { user: nonHabilite } = await f.creerMedecinLocal({ verificationStatus: 'EN_VERIFICATION', annuaireSpecialites: ['medecine_generale'] })
     await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(nonHabilite))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale'], pays: 'cm' }).expect(403)
+      .send({ annuaireVisible: true, pays: 'cm' }).expect(403)
   })
 
   test('une ville hors de la liste du pays est refusée', async () => {
-    const { user } = await f.creerMedecinLocal()
+    const { user } = await f.creerMedecinLocal({ annuaireSpecialites: ['medecine_generale'] })
     await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(user))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale'], pays: 'ga', ville: 'Douala' }).expect(400)
+      .send({ annuaireVisible: true, pays: 'ga', ville: 'Douala' }).expect(400)
   })
 
   test('le médecin se situe par région, département et arrondissement', async () => {
-    const { user } = await f.creerMedecinLocal()
+    const { user } = await f.creerMedecinLocal({ annuaireSpecialites: ['medecine_generale'] })
     const res = await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(user))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale'], pays: 'cm', ville: null, region: 'Littoral', departement: 'Wouri', arrondissement: 'Douala IIIe' })
+      .send({ annuaireVisible: true, pays: 'cm', ville: null, region: 'Littoral', departement: 'Wouri', arrondissement: 'Douala IIIe' })
       .expect(200)
     assert.equal(res.body.arrondissement, 'Douala IIIe')
     assert.equal(res.body.departement, 'Wouri')
 
     await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(user))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale'], pays: 'cm', region: 'Ouest', departement: 'Wouri' })
+      .send({ annuaireVisible: true, pays: 'cm', region: 'Ouest', departement: 'Wouri' })
       .expect(400)
 
     // Quitter le Cameroun efface un découpage qui n'y aurait plus de sens.
     const gabon = await api().put('/api/annuaire/medecin/moi').set('Authorization', entete(user))
-      .send({ annuaireVisible: true, annuaireSpecialites: ['medecine_generale'], pays: 'ga', ville: 'Libreville' })
+      .send({ annuaireVisible: true, pays: 'ga', ville: 'Libreville' })
       .expect(200)
     assert.equal(gabon.body.region, null)
     assert.equal(gabon.body.arrondissement, null)

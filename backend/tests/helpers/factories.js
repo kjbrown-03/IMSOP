@@ -47,11 +47,14 @@ async function creerSpecialiste({ verificationStatus = 'VALIDE', ...options } = 
 // retenus par le comite. Le laisser a false ferait echouer tout test de
 // visibilite sur un 403, alors que ce n'est pas ce qu'il cherche a verifier.
 // Un test qui veut l'inverse passe explicitement `valideParComite: false`.
-async function creerMedecinLocal({ verificationStatus = 'VALIDE', valideParComite = true, ...options } = {}) {
+// `annuaireSpecialites` : ce que le comité a déjà accordé. Le médecin ne les
+// coche plus lui-même, un test qui en a besoin les reçoit d'ici.
+async function creerMedecinLocal({ verificationStatus = 'VALIDE', valideParComite = true, annuaireSpecialites = [], ...options } = {}) {
   const user = await creerUtilisateur('MEDECIN_LOCAL', options)
   const medecinLocal = await prisma.medecinLocal.create({
     data: {
       userId: user.id,
+      annuaireSpecialites,
       specialite: 'Médecine générale',
       pays: 'CM',
       verificationStatus,

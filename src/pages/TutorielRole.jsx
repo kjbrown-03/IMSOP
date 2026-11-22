@@ -36,7 +36,7 @@ const TUTORIELS = {
       ['Référer un patient', 'Si le traitement n’a pas suffi, ouvrez sa fiche et choisissez Référer : vers un hôpital conventionnel ou vers un autre tradipraticien. Indiquez le nom de l’établissement ou du confrère et, si vous le souhaitez, le motif.'],
       ['Garder le registre pour vous', 'Les fiches de votre registre ne sont visibles que par vous. Orienter un patient n’envoie pas sa fiche à l’hôpital ni au confrère : remettez-lui ce dont il a besoin.'],
       ['Tenir votre fiche d’annuaire', 'Dans Annuaire, renseignez votre lieu d’exercice et décidez si votre fiche est proposée aux patients. Vos maladies et vos années d’expérience sont validées par la coordination.'],
-      ['Ajouter une maladie prise en charge', 'Dans Annuaire, choisissez « Demander à prendre en charge une autre maladie », expliquez votre expérience et joignez vos justificatifs. La maladie s’ajoute à votre fiche dès que la coordination accepte.'],
+      ['Ajouter une maladie prise en charge', 'Dans Annuaire, choisissez « Demander à prendre en charge une autre maladie », expliquez votre expérience et joignez vos justificatifs. Le comité scientifique l’examine, la coordination vous transmet sa décision, et la maladie s’ajoute à votre fiche si elle est acceptée.'],
       ['Garder votre numéro à jour', 'Dans Mon compte, modifiez votre téléphone et votre photo. C’est à ce numéro que les patients vous joindront.'],
     ],
   },
@@ -45,7 +45,8 @@ const TUTORIELS = {
     etapes: [
       ['Suivre les dossiers', 'Le tableau de bord liste les dossiers où vous êtes le médecin traitant désigné. Ouvrez un dossier pour consulter son avancement et les messages.'],
       ['Demander un second avis', 'Choisissez Nouvelle demande, décrivez la question médicale et fournissez les informations nécessaires en respectant le consentement du patient.'],
-      ['Consulter l’annuaire', 'Dans Annuaire, complétez vos spécialités, votre lieu d’exercice et vos coordonnées. Vous contrôlez la visibilité de votre fiche.'],
+      ['Consulter l’annuaire', 'Dans Annuaire, complétez votre lieu d’exercice et vos coordonnées. Vous contrôlez la visibilité de votre fiche.'],
+      ['Ajouter une spécialité', 'Dans Annuaire, choisissez « Demander à prendre en charge une autre spécialité » et joignez vos justificatifs. Le comité scientifique l’examine, la coordination vous transmet sa décision, et la spécialité s’ajoute à votre fiche si elle est acceptée.'],
       ['Gérer les pièces professionnelles', 'Dans Justificatifs et Profil, maintenez vos documents et vos coordonnées à jour afin que l’équipe puisse vérifier votre activité.'],
       ['Communiquer avec l’équipe', 'Utilisez les messages du dossier pour apporter les précisions demandées et suivre la réponse du spécialiste.'],
     ],

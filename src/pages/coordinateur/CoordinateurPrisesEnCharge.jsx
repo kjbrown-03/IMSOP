@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CheckCircle2, FileText, Loader2, MapPin, Phone, XCircle } from 'lucide-react'
+import { CheckCircle2, Clock, FileText, Loader2, MapPin, Phone, XCircle } from 'lucide-react'
 import CoordinatorLayout from '../../components/layout/CoordinatorLayout'
 import { api } from '../../lib/api'
 import { ouvrirFichier } from '../../lib/fichiers'
@@ -8,9 +8,12 @@ import { ouvrirFichier } from '../../lib/fichiers'
 const STATUTS = ['EN_ATTENTE', 'ACCEPTEE', 'REFUSEE']
 
 /**
- * Demandes d'ajout de maladies prises en charge par les tradipraticiens.
- * Accepter écrit les maladies sur la fiche d'annuaire : à partir de là, des
- * patients qui ne connaissent pas ce praticien lui seront adressés pour elles.
+ * Demandes d'ajout de maladies (tradipraticiens) ou de spécialités (médecins
+ * traitants). Ce n'est pas la coordination qui en juge : la demande est partie
+ * au comité scientifique, qui lui transmet sa décision hors plateforme. Elle
+ * l'enregistre ici, et c'est cet enregistrement qui prévient le praticien.
+ * Accepter écrit la liste sur la fiche d'annuaire : à partir de là, des
+ * patients qui ne connaissent pas ce praticien lui seront adressés pour elle.
  */
 export default function CoordinateurPrisesEnCharge() {
   const { t, i18n } = useTranslation()
@@ -109,7 +112,12 @@ export default function CoordinateurPrisesEnCharge() {
           return (
             <article key={d.id} className="glass-card rounded-2xl p-5 flex flex-col gap-4">
               <div className="flex flex-col gap-1">
-                <h2 className="font-semibold text-slate-900 dark:text-white">{praticien.fullName}</h2>
+                <h2 className="font-semibold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+                  {praticien.fullName}
+                  <span className="text-[11px] font-semibold uppercase tracking-wider rounded-full px-2 py-0.5 bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300">
+                    {t(praticien.role === 'TRADIPRATICIEN' ? 'coordinateur.prisesEnCharge.tradipraticien' : 'coordinateur.prisesEnCharge.medecin')}
+                  </span>
+                </h2>
                 <p className="text-xs text-slate-500 dark:text-neutral-400 flex flex-wrap gap-x-3 gap-y-1">
                   <span>{praticien.email}</span>
                   {praticien.phone && <span className="inline-flex items-center gap-1"><Phone className="w-3 h-3" />{praticien.phone}</span>}
@@ -184,7 +192,10 @@ export default function CoordinateurPrisesEnCharge() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex gap-3 flex-wrap border-t border-slate-200/70 dark:border-neutral-700/70 pt-4">
+                  <div className="flex gap-3 flex-wrap items-center border-t border-slate-200/70 dark:border-neutral-700/70 pt-4">
+                    <span className="w-full inline-flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300">
+                      <Clock className="w-3.5 h-3.5" /> {t('coordinateur.prisesEnCharge.enAttenteComite')}
+                    </span>
                     <button
                       type="button"
                       disabled={occupe === d.id}

@@ -74,16 +74,6 @@ export default function AnnuaireMedecin() {
     })
   }
 
-  function basculerSpecialite(cle) {
-    setEnregistre(false)
-    setReglages((r) => ({
-      ...r,
-      annuaireSpecialites: r.annuaireSpecialites.includes(cle)
-        ? r.annuaireSpecialites.filter((s) => s !== cle)
-        : [...r.annuaireSpecialites, cle],
-    }))
-  }
-
   async function enregistrer(e) {
     e.preventDefault()
     setEnregistrement(true)
@@ -91,9 +81,8 @@ export default function AnnuaireMedecin() {
     try {
       const { data } = await api.put('/annuaire/medecin/moi', {
         annuaireVisible: reglages.annuaireVisible,
-        // Le tradipraticien n'envoie pas ses maladies : elles ne changent que
-        // sur décision de la coordination, et le serveur refuserait.
-        ...(traditionnel ? {} : { annuaireSpecialites: reglages.annuaireSpecialites }),
+        // Ni maladies ni spécialités : elles ne changent que sur décision du
+        // comité scientifique (DemandePriseEnCharge), et le serveur refuserait.
         ...(reglages.pays ? { pays: reglages.pays } : {}),
         // Au Cameroun, la ville cède la place au découpage administratif dès
         // qu'une région est choisie : garder « Douala » à côté de « Mfou »
@@ -207,37 +196,11 @@ export default function AnnuaireMedecin() {
           {reglages.annuaireVisible && <ReglageNotifications />}
 
 
-          {traditionnel ? (
-            <DemandePriseEnCharge
-              specialitesActuelles={reglages.annuaireSpecialites}
-              toutesSpecialites={referentiels.specialites}
-            />
-          ) : (
-          <section className="glass-card rounded-2xl p-5 flex flex-col gap-4">
-            <h2 className="font-semibold text-slate-900 dark:text-white">{t('annuaire.medecin.specialitesTitre')}</h2>
-            <p className="text-sm text-slate-500 dark:text-neutral-400">{t('annuaire.medecin.specialitesAide')}</p>
-            <div className="flex flex-wrap gap-2">
-              {referentiels.specialites.map((cle) => {
-                const actif = reglages.annuaireSpecialites.includes(cle)
-                return (
-                  <button
-                    key={cle}
-                    type="button"
-                    onClick={() => basculerSpecialite(cle)}
-                    aria-pressed={actif}
-                    className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors ${
-                      actif
-                        ? 'bg-primary-600 border-primary-600 text-white'
-                        : 'bg-white dark:bg-neutral-800 border-slate-300 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 hover:border-primary-400'
-                    }`}
-                  >
-                    {t(`annuaire.specialites.${cle}`)}
-                  </button>
-                )
-              })}
-            </div>
-          </section>
-          )}
+          <DemandePriseEnCharge
+            traditionnel={traditionnel}
+            specialitesActuelles={reglages.annuaireSpecialites}
+            toutesSpecialites={referentiels.specialites}
+          />
 
           <section className="glass-card rounded-2xl p-5 flex flex-col gap-4">
             <h2 className="font-semibold text-slate-900 dark:text-white">{t('annuaire.medecin.localisationTitre')}</h2>
