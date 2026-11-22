@@ -251,7 +251,7 @@ export default function Candidature({ type = 'SPECIALISTE' }) {
       heading={titre}
       tagline={t('candidature.accroche')}
       // Un tradipraticien ne se reconnaît pas dans un médecin en blouse.
-      bgImage={estTraditionnel ? '/tradipraticien-login.jpg' : '/medecin-login.png'}
+      bgImage={estTraditionnel ? '/tradipraticien-decor.jpg' : '/medecin-login.png'}
       badges={
         <>
           <span className="text-on-surface-variant">{estTraditionnel ? <Leaf className="w-6 h-6 text-primary" /> : <Stethoscope className="w-6 h-6 text-primary" />}</span>

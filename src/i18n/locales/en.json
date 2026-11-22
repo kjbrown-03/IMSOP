@@ -295,11 +295,15 @@
         },
         "MEDECIN_LOCAL": {
           "title": "Treating Doctor Area",
-          "subtitle": "Support your health centers through second medical opinions."
+          "subtitle": "Support your health centers through second medical opinions.",
+          "newAccount": "New doctor?",
+          "createAccount": "Create an account"
         },
         "TRADIPRATICIEN": {
           "title": "Traditional Practitioner Area",
-          "subtitle": "Keep your patient register and refer patients when needed."
+          "subtitle": "Keep your patient register and refer patients when needed.",
+          "newAccount": "Not in the network yet?",
+          "createAccount": "Apply"
         }
       },
       "allerEspace": {

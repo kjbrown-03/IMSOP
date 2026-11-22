@@ -49,7 +49,9 @@ const ROLE_IMAGES = {
   MEDECIN_LOCAL: '/medecin-traitant-login.jpg',
   // Image générée (Gemini) à la demande de l'auteur : un tradipraticien dans son
   // décor, pas un médecin en blouse. Aucune personne réelle n'y est représentée.
-  TRADIPRATICIEN: '/tradipraticien-login.jpg',
+  // Le service worker sert les images de son cache sans les revalider : une
+  // image remplacée doit changer de NOM, sinon qui l'a déjà vue garde l'ancienne.
+  TRADIPRATICIEN: '/tradipraticien-decor.jpg',
   COORDINATEUR: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80',
   ADMIN: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80',
 };
@@ -241,9 +243,9 @@ const AnimatedLogin = ({ role = 'PATIENT' }) => {
 
             {info.createLink && (
               <div className="mt-8 text-center">
-                <span className="text-sm text-[var(--color-text-secondary)]">{t('auth.animatedLogin.newPatient')} </span>
+                <span className="text-sm text-[var(--color-text-secondary)]">{t(`auth.animatedLogin.roles.${role}.newAccount`, { defaultValue: t('auth.animatedLogin.newPatient') })} </span>
                 <Link to={info.createLink} className="text-sm font-bold text-[var(--color-text-primary)] hover:underline">
-                  {t('auth.animatedLogin.createAccount')}
+                  {t(`auth.animatedLogin.roles.${role}.createAccount`, { defaultValue: t('auth.animatedLogin.createAccount') })}
                 </Link>
               </div>
             )}

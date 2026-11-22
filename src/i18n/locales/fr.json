@@ -295,11 +295,15 @@
         },
         "MEDECIN_LOCAL": {
           "title": "Espace Médecin Traitant",
-          "subtitle": "Accompagnez vos centres de santé pour un deuxième avis médical."
+          "subtitle": "Accompagnez vos centres de santé pour un deuxième avis médical.",
+          "newAccount": "Nouveau médecin ?",
+          "createAccount": "Créer un compte"
         },
         "TRADIPRATICIEN": {
           "title": "Espace Tradipraticien",
-          "subtitle": "Tenez le registre de vos patients et orientez-les quand il le faut."
+          "subtitle": "Tenez le registre de vos patients et orientez-les quand il le faut.",
+          "newAccount": "Pas encore dans le réseau ?",
+          "createAccount": "Déposer une candidature"
         }
       },
       "allerEspace": {
