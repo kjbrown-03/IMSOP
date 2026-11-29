@@ -147,7 +147,8 @@
       "linkLegal": "Mentions légales",
       "linkContact": "Nous contacter",
       "copyright": "IMSOP — International Medical Second Opinion.",
-      "disclaimer": "IMSOP ne remplace pas votre médecin traitant. Aucune urgence médicale ne doit passer par la plateforme."
+      "disclaimer": "IMSOP ne remplace pas votre médecin traitant. Aucune urgence médicale ne doit passer par la plateforme.",
+      "linkEnrolement": "Enrôlement des praticiens"
     },
     "forDoctors": {
       "eyebrow": "Pour les professionnels de santé",
@@ -164,7 +165,7 @@
       "specialistsItem3": "Rémunération selon les conditions contractuelles convenues",
       "ctaTitle": "Vous êtes médecin ou établissement de santé ?",
       "ctaText": "Rejoignez le réseau IMSOP pour recevoir un avis sur vos problématiques par une expertise internationale.",
-      "ctaButton": "Contacter l'équipe IMSOP"
+      "ctaButton": "Rejoindre le réseau"
     }
   },
   "auth": {
@@ -2174,8 +2175,8 @@
     }
   },
   "enrolement": {
-    "titre": "Enrôlement des praticiens",
-    "sousTitre": "Enregistrez ici un médecin traitant ou un tradipraticien. La fiche est transmise au comité scientifique, qui l'examine ; le compte n'est créé que si le comité la retient.",
+    "titre": "Rejoindre le réseau IMSOP",
+    "sousTitre": "Remplissez votre fiche. Elle est transmise au comité scientifique, qui l'examine ; votre compte est créé seulement si le comité la retient.",
     "onglets": {
       "TRADIPRATICIEN": "Tradipraticiens",
       "MEDECIN_LOCAL": "Médecins traitants"
@@ -2198,7 +2199,7 @@
     "telephone": "Téléphone",
     "autreTelephone": "Autre numéro",
     "email": "Adresse e-mail",
-    "emailAideTradi": "Facultative. Sans adresse, le tradipraticien pourra figurer dans l'annuaire mais pas encore se connecter à son espace.",
+    "emailAideTradi": "Facultative. Sans adresse, vous pourrez figurer dans l'annuaire, mais pas encore vous connecter à votre espace.",
     "region": "Région",
     "departement": "Département",
     "arrondissement": "Arrondissement",
@@ -2210,16 +2211,24 @@
     "adresseCabinet": "Adresse du cabinet",
     "numeroOrdre": "Numéro d'inscription à l'Ordre",
     "experience": "Années d'expérience",
-    "pathologiesAide": "Cochez ce que le tradipraticien déclare soigner. C'est ce qu'affichera sa fiche, et ce qui permettra aux patients de le trouver.",
+    "pathologiesAide": "Cochez ce que vous soignez. C'est ce qu'affichera votre fiche, et ce qui permettra aux patients de vous trouver.",
     "autresPathologies": "Autres soins, absents de la liste",
     "autresPathologiesExemple": "Ex. : morsure de scorpion, retour d'affection",
-    "specialitesAide": "Cochez les spécialités exercées par le médecin.",
-    "noteTradi": "La fiche part au comité scientifique. S'il la retient, le tradipraticien sera proposé dans l'annuaire avec les pathologies cochées.",
-    "noteMedecin": "La fiche part au comité scientifique. S'il la retient, le médecin recevra ses identifiants par e-mail ; son numéro d'ordre sera ensuite contrôlé.",
+    "specialitesAide": "Cochez les spécialités que vous exercez.",
+    "noteTradi": "Votre fiche part au comité scientifique. S'il la retient, vous serez proposé dans l'annuaire avec les pathologies cochées.",
+    "noteMedecin": "Votre fiche part au comité scientifique. S'il la retient, vous recevrez vos identifiants par e-mail ; votre numéro d'ordre sera ensuite contrôlé.",
     "envoyer": "Envoyer au comité scientifique",
-    "succes": "La fiche de {{nom}} est transmise au comité scientifique.",
-    "suiteAvecEmail": "Si le comité la retient, les identifiants de connexion partiront à {{email}}.",
-    "suiteSansEmail": "Sans adresse e-mail, le praticien ne recevra pas d'identifiants : s'il est retenu, il figurera dans l'annuaire, et une adresse pourra être ajoutée à son compte plus tard.",
-    "nonTransmise": "La fiche de {{nom}} est enregistrée, mais son envoi au comité scientifique a échoué. Prévenez la coordination : elle la retrouvera dans « Enrôlements reçus »."
+    "succes": "Merci {{nom}}, votre fiche est transmise au comité scientifique.",
+    "suiteAvecEmail": "Si le comité la retient, vos identifiants de connexion partiront à {{email}}.",
+    "suiteSansEmail": "Sans adresse e-mail, vous ne recevrez pas d'identifiants : si vous êtes retenu, vous figurerez dans l'annuaire, et une adresse pourra être ajoutée à votre compte plus tard.",
+    "nonTransmise": "Merci {{nom}}, votre fiche est bien enregistrée. Son envoi automatique au comité a échoué, mais la coordination la retrouvera et la lui transmettra : inutile de la renvoyer.",
+    "titres": {
+      "TRADIPRATICIEN": "Enrôlement des tradipraticiens",
+      "MEDECIN_LOCAL": "Enrôlement des médecins traitants"
+    },
+    "accroches": {
+      "TRADIPRATICIEN": "Faites connaître les soins que vous pratiquez, pour que les patients de votre région puissent vous trouver.",
+      "MEDECIN_LOCAL": "Rejoignez l'annuaire des médecins de proximité et accompagnez vos patients vers un deuxième avis."
+    }
   }
 }

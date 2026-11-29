@@ -1,12 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, CheckCircle2, Leaf, Loader2, Send, Stethoscope } from 'lucide-react'
-import Navbar from '../../components/layout/Navbar'
+import { AlertTriangle, ArrowLeft, CheckCircle2, Leaf, Loader2, Send, ShieldCheck, Stethoscope } from 'lucide-react'
+import AuthLayout from '../../components/layout/AuthLayout'
 import { api } from '../../lib/api'
 
+// Mêmes champs que le formulaire de candidature : un praticien qui passe de
+// l'un à l'autre doit reconnaître la même plateforme.
 const CHAMP =
-  'w-full rounded-xl border border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)]'
-const LIBELLE = 'flex flex-col gap-1.5 text-sm font-medium text-slate-700 dark:text-neutral-300'
+  'w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 font-body-md text-body-md text-on-surface outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all disabled:opacity-50'
+const LIBELLE = 'flex flex-col gap-1.5 font-label-md text-label-md text-on-surface'
+
+// Chaque voie a son adresse : c'est ce lien-là qu'on envoie au praticien, et il
+// tombe directement sur son formulaire.
+const VOIES = {
+  tradipraticien: { role: 'TRADIPRATICIEN', icone: Leaf, image: '/tradipraticien-decor.jpg' },
+  'medecin-traitant': { role: 'MEDECIN_LOCAL', icone: Stethoscope, image: '/medecin-traitant-login.jpg' },
+}
 
 const VIDE_COMMUN = { fullName: '', email: '', phone: '', sexe: '', region: '', departement: '', arrondissement: '', quartier: '', anneesExperience: '' }
 const VIDE = {
@@ -41,7 +51,8 @@ function corps(valeurs) {
  */
 export default function Enrolement() {
   const { t } = useTranslation()
-  const [role, setRole] = useState('TRADIPRATICIEN')
+  const { voie } = useParams()
+  const navigate = useNavigate()
   const [ref, setRef] = useState(null)
   const [erreurRef, setErreurRef] = useState(null)
 
@@ -51,58 +62,69 @@ export default function Enrolement() {
       .catch(() => setErreurRef(t('enrolement.erreurChargement')))
   }, [t])
 
-  return (
-    <div className="bg-[var(--color-bg)] text-[var(--color-text-main)] antialiased font-body-md min-h-screen">
-      <Navbar />
-      <main className="pt-24 pb-28 md:pb-16 px-4">
-      <div className="max-w-[860px] mx-auto flex flex-col gap-6">
-      <section className="flex flex-col gap-2">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-          {t('enrolement.titre')}
-        </h1>
-        <p className="text-slate-500 dark:text-neutral-400 text-sm leading-relaxed max-w-2xl">
-          {t('enrolement.sousTitre')}
-        </p>
-      </section>
+  // /enrolement seul ouvre la voie tradipraticien, la plus nombreuse ; une
+  // voie inconnue y ramène plutôt que d'afficher un formulaire au hasard.
+  if (!VOIES[voie]) return <Navigate to="/enrolement/tradipraticien" replace />
+  const { role, icone: Icone, image } = VOIES[voie]
+  const tradi = role === 'TRADIPRATICIEN'
 
-      <div className="flex gap-2 flex-wrap" role="tablist">
-        {[
-          { r: 'TRADIPRATICIEN', icone: Leaf },
-          { r: 'MEDECIN_LOCAL', icone: Stethoscope },
-        ].map(({ r, icone: Icone }) => (
+  return (
+    <AuthLayout
+      heading={t(`enrolement.titres.${role}`)}
+      tagline={t(`enrolement.accroches.${role}`)}
+      bgImage={image}
+      badges={
+        <>
+          <span><Icone className="w-6 h-6 text-primary" /></span>
+          <span><ShieldCheck className="w-6 h-6 text-primary" /></span>
+        </>
+      }
+    >
+      {/* Aucun lien vers un espace connecté sur cette page : elle est ouverte
+          à des praticiens qui n'ont pas de compte, et un coordinateur connecté
+          sur le même navigateur ne doit pas s'y retrouver renvoyé vers son
+          tableau de bord. Le seul chemin de sortie est l'accueil. */}
+      <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-on-surface-variant hover:text-on-surface transition-colors mb-4">
+        <ArrowLeft className="w-4 h-4" /> {t('common.backHome')}
+      </Link>
+
+      <h1 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-2">
+        {t('enrolement.titre')}
+      </h1>
+      <p className="font-body-md text-body-md text-on-surface-variant mb-5">{t('enrolement.sousTitre')}</p>
+
+      <div className="grid grid-cols-2 gap-2 mb-6" role="tablist">
+        {Object.entries(VOIES).map(([cle, { role: r, icone: I }]) => (
           <button
-            key={r}
+            key={cle}
             type="button"
             role="tab"
             aria-selected={role === r}
-            onClick={() => setRole(r)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${
+            onClick={() => navigate(`/enrolement/${cle}`)}
+            className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 font-label-md text-label-md transition-colors ${
               role === r
-                ? 'bg-[var(--color-primary)] text-white'
-                : 'bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300'
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary'
             }`}
           >
-            <Icone className="w-4 h-4" /> {t(`enrolement.onglets.${r}`)}
+            <I className="w-4 h-4 shrink-0" /> {t(`enrolement.onglets.${r}`)}
           </button>
         ))}
       </div>
 
-      {erreurRef && <div className="bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 text-sm rounded-xl px-4 py-3">{erreurRef}</div>}
+      {erreurRef && <div className="bg-error-container text-on-error-container text-label-sm font-label-sm rounded-lg px-3 py-2 mb-4">{erreurRef}</div>}
       {!ref && !erreurRef && (
-        <div className="glass-card rounded-2xl p-8 flex items-center justify-center gap-2 text-slate-500"><Loader2 className="w-4 h-4 animate-spin" /> {t('common.loading')}</div>
+        <div className="flex items-center justify-center gap-2 py-10 text-on-surface-variant"><Loader2 className="w-4 h-4 animate-spin" /> {t('common.loading')}</div>
       )}
-      {/* `key` : changer d'onglet repart d'un formulaire vierge. */}
-      {ref && <FormulaireEnrolement key={role} role={role} ref_={ref} />}
-      </div>
-      </main>
-    </div>
+      {/* `key` : changer de voie repart d'un formulaire vierge. */}
+      {ref && <FormulaireEnrolement key={role} role={role} ref_={ref} tradi={tradi} />}
+    </AuthLayout>
   )
 }
 
-function FormulaireEnrolement({ role, ref_ }) {
+function FormulaireEnrolement({ role, ref_, tradi }) {
   const { t, i18n } = useTranslation()
   const tx = (cle, o) => t(`enrolement.${cle}`, o)
-  const tradi = role === 'TRADIPRATICIEN'
   const [v, setV] = useState(VIDE[role])
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState(null)
@@ -151,7 +173,7 @@ function FormulaireEnrolement({ role, ref_ }) {
       {/* Ce qui s'est vraiment passé : une fiche enregistrée mais pas partie au
           comité ne doit pas s'afficher comme transmise. */}
       {resultat && (resultat.transmiseAuComite ? (
-        <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200 px-5 py-4 text-sm flex gap-3">
+        <div className="rounded-xl bg-secondary-container text-on-secondary-container px-4 py-3 text-sm flex gap-3">
           <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="flex flex-col gap-1">
             <p className="font-semibold">{tx('succes', { nom: resultat.nom })}</p>
@@ -159,13 +181,13 @@ function FormulaireEnrolement({ role, ref_ }) {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 px-5 py-4 text-sm flex gap-3">
+        <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 px-4 py-3 text-sm flex gap-3">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <p>{tx('nonTransmise', { nom: resultat.nom })}</p>
         </div>
       ))}
 
-      <form onSubmit={envoyer} className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-6">
+      <form onSubmit={envoyer} className="flex flex-col gap-6">
         <Bloc titre={tx('blocIdentite')}>
           <label className={LIBELLE}>{tx('nom')} *
             <input className={CHAMP} required minLength={2} value={v.fullName} onChange={changer('fullName')} />
@@ -200,7 +222,7 @@ function FormulaireEnrolement({ role, ref_ }) {
           )}
           <label className={LIBELLE}>{tx('email')}{!tradi && ' *'}
             <input className={CHAMP} type="email" required={!tradi} value={v.email} onChange={changer('email')} />
-            {tradi && <span className="text-xs font-normal text-slate-500 dark:text-neutral-400">{tx('emailAideTradi')}</span>}
+            {tradi && <span className="text-xs font-normal text-on-surface-variant">{tx('emailAideTradi')}</span>}
           </label>
         </Bloc>
 
@@ -256,16 +278,16 @@ function FormulaireEnrolement({ role, ref_ }) {
           <label className={LIBELLE}>{tx('experience')}
             <input className={CHAMP} type="number" min={0} max={80} value={v.anneesExperience} onChange={changer('anneesExperience')} />
           </label>
-          <div className="sm:col-span-2 flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {tradi ? (
               <>
-                <p className="text-xs text-slate-500 dark:text-neutral-400">{tx('pathologiesAide')}</p>
+                <p className="text-xs text-on-surface-variant">{tx('pathologiesAide')}</p>
                 {ref_.groupes.map((g) => {
                   const items = ref_.pathologies.filter((p) => p.groupe === g.cle)
                   if (!items.length) return null
                   return (
                     <fieldset key={g.cle} className="flex flex-col gap-2">
-                      <legend className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-neutral-400 mb-1">
+                      <legend className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant mb-1">
                         {i18n.language === 'en' ? g.en : g.fr}
                       </legend>
                       <div className="flex flex-wrap gap-2">
@@ -284,7 +306,7 @@ function FormulaireEnrolement({ role, ref_ }) {
               </>
             ) : (
               <>
-                <p className="text-xs text-slate-500 dark:text-neutral-400">{tx('specialitesAide')}</p>
+                <p className="text-xs text-on-surface-variant">{tx('specialitesAide')}</p>
                 <div className="flex flex-wrap gap-2">
                   {ref_.specialites.map((s) => (
                     <Puce key={s} actif={v.specialites.includes(s)} onClick={() => basculer('specialites', s)}>
@@ -297,14 +319,14 @@ function FormulaireEnrolement({ role, ref_ }) {
           </div>
         </Bloc>
 
-        {erreur && <div className="bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 text-sm rounded-xl px-4 py-3">{erreur}</div>}
+        {erreur && <div className="bg-error-container text-on-error-container text-label-sm font-label-sm rounded-lg px-3 py-2">{erreur}</div>}
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-          <p className="text-xs text-slate-500 dark:text-neutral-400 max-w-xl">{tradi ? tx('noteTradi') : tx('noteMedecin')}</p>
+        <div className="flex flex-col gap-3">
+          <p className="text-xs text-on-surface-variant">{tradi ? tx('noteTradi') : tx('noteMedecin')}</p>
           <button
             type="submit"
             disabled={envoi}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] text-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+            className="bg-primary text-on-primary font-label-md text-label-md rounded-xl py-3.5 hover:bg-primary-container hover:text-on-primary-container transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {envoi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             {tx('envoyer')}
@@ -318,9 +340,9 @@ function FormulaireEnrolement({ role, ref_ }) {
 
 function Bloc({ titre, children }) {
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="text-base font-semibold text-slate-900 dark:text-white mb-2">{titre}</legend>
-      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+    <fieldset className="flex flex-col gap-3 rounded-2xl border border-outline-variant bg-surface-container-low/50 p-4">
+      <legend className="font-label-md text-label-md text-primary mb-1">{titre}</legend>
+      <div className="flex flex-col gap-4">{children}</div>
     </fieldset>
   )
 }
@@ -333,8 +355,8 @@ function Puce({ actif, onClick, children }) {
       onClick={onClick}
       className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
         actif
-          ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-          : 'border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-neutral-300 hover:border-[var(--color-primary)]'
+          ? 'bg-primary border-primary text-on-primary'
+          : 'border-outline-variant bg-surface text-on-surface-variant hover:border-primary'
       }`}
     >
       {children}

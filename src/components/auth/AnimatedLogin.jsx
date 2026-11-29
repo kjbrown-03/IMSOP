@@ -62,9 +62,11 @@ const ROLE_LINKS = {
   // Unlike the international specialists, local doctors sign themselves up:
   // a patient can only designate a doctor who already has an account.
   MEDECIN_LOCAL: { forgotLink: '/mot-de-passe-oublie', createLink: '/inscription/medecin' },
-  // Le tradipraticien n'a pas d'inscription libre : son compte est cree par la
-  // coordination apres l'avis du comite.
-  TRADIPRATICIEN: { forgotLink: '/mot-de-passe-oublie', createLink: '/candidature/medecin' },
+  // Le tradipraticien n'a pas d'inscription libre : il dépose sa fiche
+  // d'enrôlement, et la coordination crée le compte après l'avis du comité.
+  // Le lien menait au formulaire de candidature des médecins, qui ne lui
+  // demandait pas ses pathologies prises en charge.
+  TRADIPRATICIEN: { forgotLink: '/mot-de-passe-oublie', createLink: '/enrolement/tradipraticien' },
   COORDINATEUR: { forgotLink: '/mot-de-passe-oublie', createLink: null },
   ADMIN: { forgotLink: '/mot-de-passe-oublie', createLink: null },
 };

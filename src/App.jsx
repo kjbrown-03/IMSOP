@@ -148,7 +148,11 @@ export default function App() {
       <Route path="/pour-medecins" element={<PourMedecins />} />
       {/* Formulaire de candidature envoyé par le comité scientifique : public,
           aucun compte n'existe encore. Deux variantes : specialiste | medecin. */}
+      {/* Enrôlement des praticiens : une page publique par voie, sur le gabarit
+          des formulaires de candidature. /enrolement seul ouvre la voie
+          tradipraticien. */}
       <Route path="/enrolement" element={<Enrolement />} />
+      <Route path="/enrolement/:voie" element={<Enrolement />} />
       <Route path="/candidature/medecin" element={<Candidature type="MEDECIN_LOCAL" />} />
       <Route path="/candidature/specialiste" element={<Candidature type="SPECIALISTE" />} />
       {/* Absorbe les variantes d'écriture du lien (majuscule, accent, pluriel).

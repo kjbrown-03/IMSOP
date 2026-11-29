@@ -498,6 +498,7 @@ export default function Accueil() {
               <div className="flex flex-col gap-2.5">
                 <b className="text-xs tracking-[0.14em] uppercase text-white">{t('public.footer.colProfessionals')}</b>
                 <Link to="/pour-medecins" className="text-[#9FB6BD] text-sm hover:text-white transition-colors">{t('public.footer.linkLocalDoctors')}</Link>
+                <Link to="/enrolement" className="text-[#9FB6BD] text-sm hover:text-white transition-colors">{t('public.footer.linkEnrolement')}</Link>
                 <span className="text-[#9FB6BD] text-sm">{t('public.footer.linkInternationalSpecialists')}</span>
                 <span className="text-[#9FB6BD] text-sm">{t('public.footer.linkInstitutions')}</span>
               </div>

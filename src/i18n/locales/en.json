@@ -147,7 +147,8 @@
       "linkLegal": "Legal notice",
       "linkContact": "Contact us",
       "copyright": "IMSOP — International Medical Second Opinion.",
-      "disclaimer": "IMSOP does not replace your treating physician. No medical emergency should go through the platform."
+      "disclaimer": "IMSOP does not replace your treating physician. No medical emergency should go through the platform.",
+      "linkEnrolement": "Practitioner enrolment"
     },
     "forDoctors": {
       "eyebrow": "For healthcare professionals",
@@ -164,7 +165,7 @@
       "specialistsItem3": "Compensation under agreed contractual terms",
       "ctaTitle": "Are you a doctor or a healthcare institution?",
       "ctaText": "Join the IMSOP network to get an opinion on your cases from international expertise.",
-      "ctaButton": "Contact the IMSOP team"
+      "ctaButton": "Join the network"
     }
   },
   "auth": {
@@ -2174,8 +2175,8 @@
     }
   },
   "enrolement": {
-    "titre": "Practitioner enrolment",
-    "sousTitre": "Register a treating doctor or a traditional practitioner here. The form goes to the scientific committee for review; the account is only created if the committee accepts it.",
+    "titre": "Join the IMSOP network",
+    "sousTitre": "Fill in your form. It goes to the scientific committee for review; your account is created only if the committee accepts it.",
     "onglets": {
       "TRADIPRATICIEN": "Traditional practitioners",
       "MEDECIN_LOCAL": "Treating doctors"
@@ -2198,7 +2199,7 @@
     "telephone": "Phone",
     "autreTelephone": "Other number",
     "email": "Email address",
-    "emailAideTradi": "Optional. Without an address the practitioner can be listed in the directory but cannot sign in to their space yet.",
+    "emailAideTradi": "Optional. Without an address you can be listed in the directory, but cannot sign in to your space yet.",
     "region": "Region",
     "departement": "Division",
     "arrondissement": "Subdivision",
@@ -2210,16 +2211,24 @@
     "adresseCabinet": "Practice address",
     "numeroOrdre": "Medical council number",
     "experience": "Years of experience",
-    "pathologiesAide": "Tick what the practitioner says they treat. This is what their profile will show, and how patients will find them.",
+    "pathologiesAide": "Tick what you treat. This is what your profile will show, and how patients will find you.",
     "autresPathologies": "Other care, not in the list",
     "autresPathologiesExemple": "E.g. scorpion sting",
-    "specialitesAide": "Tick the specialties the doctor practises.",
-    "noteTradi": "The form goes to the scientific committee. If accepted, the practitioner will be listed in the directory with the conditions ticked.",
-    "noteMedecin": "The form goes to the scientific committee. If accepted, the doctor will receive their credentials by email; their council number will then be checked.",
+    "specialitesAide": "Tick the specialties you practise.",
+    "noteTradi": "Your form goes to the scientific committee. If accepted, you will be listed in the directory with the conditions ticked.",
+    "noteMedecin": "Your form goes to the scientific committee. If accepted, you will receive your credentials by email; your council number will then be checked.",
     "envoyer": "Send to the scientific committee",
-    "succes": "{{nom}}'s form has been sent to the scientific committee.",
-    "suiteAvecEmail": "If the committee accepts it, the sign-in credentials will be sent to {{email}}.",
-    "suiteSansEmail": "Without an email address the practitioner will not receive credentials: if accepted, they will be listed in the directory, and an address can be added to their account later.",
-    "nonTransmise": "{{nom}}'s form is saved, but sending it to the scientific committee failed. Let the coordination know: they will find it under “Enrolments received”."
+    "succes": "Thank you {{nom}}, your form has been sent to the scientific committee.",
+    "suiteAvecEmail": "If the committee accepts it, your sign-in credentials will be sent to {{email}}.",
+    "suiteSansEmail": "Without an email address you will not receive credentials: if accepted, you will be listed in the directory, and an address can be added to your account later.",
+    "nonTransmise": "Thank you {{nom}}, your form is saved. Sending it to the committee automatically failed, but the coordination will find it and forward it: no need to send it again.",
+    "titres": {
+      "TRADIPRATICIEN": "Traditional practitioner enrolment",
+      "MEDECIN_LOCAL": "Treating doctor enrolment"
+    },
+    "accroches": {
+      "TRADIPRATICIEN": "Make the care you provide known, so that patients in your region can find you.",
+      "MEDECIN_LOCAL": "Join the directory of local doctors and guide your patients towards a second opinion."
+    }
   }
 }

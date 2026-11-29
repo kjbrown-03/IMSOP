@@ -75,8 +75,11 @@ export default function PourMedecins() {
             <p className="mb-8 opacity-90 max-w-xl mx-auto">
               {t('public.forDoctors.ctaText')}
             </p>
+            {/* Menait à la connexion coordinateur : un médecin qui voulait
+                rejoindre le réseau tombait sur un écran de connexion qui ne le
+                concernait pas. Il arrive désormais sur sa fiche d'enrôlement. */}
             <Link
-              to="/connexion/coordinateur"
+              to="/enrolement/medecin-traitant"
               className="inline-block bg-[var(--color-surface)] text-[var(--color-primary)] font-label-md py-3 px-8 rounded-full hover:bg-[var(--color-bg)] transition-colors"
             >
               {t('public.forDoctors.ctaButton')}
