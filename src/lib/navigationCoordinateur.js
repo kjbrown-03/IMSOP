@@ -13,6 +13,7 @@ import {
   Settings,
   Stethoscope,
   UserCog,
+  UserPlus,
 } from 'lucide-react'
 
 /**
@@ -39,6 +40,7 @@ export const LIENS_COORDINATEUR = [
   { to: '/coordinateur/specialites', cle: 'specialites', icone: ListChecks },
   { to: '/coordinateur/specialistes', cle: 'gestionExperts', icone: UserCog },
   { to: '/coordinateur/medecins', cle: 'gestionMedecins', icone: HeartPulse },
+  { to: '/coordinateur/enrolements', cle: 'enrolementsRecus', icone: UserPlus },
   { to: '/coordinateur/reversements', cle: 'reversements', icone: Banknote },
   { to: '/coordinateur/habilitations', cle: 'habilitations', icone: BadgeCheck },
   { to: '/coordinateur/prises-en-charge', cle: 'prisesEnCharge', icone: Leaf },

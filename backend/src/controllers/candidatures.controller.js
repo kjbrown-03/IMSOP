@@ -681,7 +681,9 @@ async function creerCompte(req, res) {
  * Seul le fait de l'envoi est tracé — c'est ce qu'on a besoin de prouver le jour
  * où un praticien dit n'avoir rien reçu.
  */
-async function envoyerIdentifiants({ user, motDePasse, role, auteurId, ip }) {
+// `motif` : un praticien enrôlé sur le terrain n'a déposé aucune candidature,
+// lui écrire qu'elle « a été acceptée » le laisserait chercher laquelle.
+async function envoyerIdentifiants({ user, motDePasse, role, auteurId, ip, motif = 'Votre candidature a été acceptée et votre compte est créé.' }) {
   const page = { SPECIALISTE: 'specialiste', TRADIPRATICIEN: 'tradipraticien' }[role] || 'medecin'
   const urlConnexion = `${env.publicUrl}/connexion/${page}`
 
@@ -691,7 +693,7 @@ async function envoyerIdentifiants({ user, motDePasse, role, auteurId, ip }) {
       subject: 'IMSOP — vos identifiants de connexion',
       text:
         `Bonjour ${user.fullName},\n\n` +
-        `Votre candidature a été acceptée et votre compte est créé.\n\n` +
+        `${motif}\n\n` +
         `Adresse de connexion : ${urlConnexion}\n` +
         `Identifiant : ${user.email}\n` +
         `Mot de passe : ${motDePasse}\n\n` +
@@ -769,4 +771,4 @@ async function renvoyerIdentifiants(req, res) {
   res.json({ message: 'Identifiants renvoyés', email: user.email })
 }
 
-module.exports = { deposer, lister, detail, photo, cv, ecarter, creerCompte, renvoyerIdentifiants }
+module.exports = { deposer, lister, detail, photo, cv, ecarter, creerCompte, renvoyerIdentifiants, envoyerIdentifiants }

@@ -810,6 +810,31 @@
       "enAttenteComite": "En attente de la décision du comité scientifique",
       "tradipraticien": "Tradipraticien",
       "medecin": "Médecin traitant"
+    },
+    "enrolementsRecus": {
+      "titre": "Enrôlements reçus",
+      "sousTitre": "Fiches déposées sur la page d'enrôlement et transmises au comité scientifique. Enregistrez ici la décision que le comité vous transmet : « Créer le compte » ouvre le compte du praticien et lui envoie ses identifiants s'il a une adresse e-mail.",
+      "statuts": {
+        "EN_ATTENTE": "En attente",
+        "COMPTE_CREE": "Compte créé",
+        "REFUSEE": "Écartées"
+      },
+      "aucune": "Aucune fiche.",
+      "creer": "Créer le compte",
+      "ecarter": "Écarter",
+      "motif": "Motif (transmis par le comité)",
+      "confirmerEcart": "Confirmer",
+      "annuler": "Annuler",
+      "pathologies": "Pathologies",
+      "specialites": "Spécialités",
+      "ordre": "N° d'ordre",
+      "sansEmail": "pas d'e-mail",
+      "cree": "Compte créé pour {{nom}}.",
+      "creeSansEmail": "Compte créé pour {{nom}}, visible dans l'annuaire. Sans adresse e-mail, il ne peut pas encore se connecter.",
+      "creeEnvoiEchoue": "Compte créé pour {{nom}}, mais l'envoi des identifiants a échoué.",
+      "creeMedecin": "Son numéro d'ordre est à contrôler sur l'écran Habilitations.",
+      "erreur": "L'opération a échoué.",
+      "lienPage": "Ouvrir la page d'enrôlement"
     }
   },
   "specialiste": {
@@ -1039,7 +1064,8 @@
       "gestionMedecins": "Médecins traitants",
       "habilitations": "Habilitations",
       "tutoriel": "Tutoriel",
-      "prisesEnCharge": "Prises en charge"
+      "prisesEnCharge": "Prises en charge",
+      "enrolementsRecus": "Enrôlements reçus"
     },
     "userMenu": {
       "user": "Utilisateur",
@@ -2146,5 +2172,54 @@
       },
       "annulerReference": "Annuler l'orientation"
     }
+  },
+  "enrolement": {
+    "titre": "Enrôlement des praticiens",
+    "sousTitre": "Enregistrez ici un médecin traitant ou un tradipraticien. La fiche est transmise au comité scientifique, qui l'examine ; le compte n'est créé que si le comité la retient.",
+    "onglets": {
+      "TRADIPRATICIEN": "Tradipraticiens",
+      "MEDECIN_LOCAL": "Médecins traitants"
+    },
+    "erreurChargement": "Impossible de charger les listes du formulaire. Rechargez la page.",
+    "erreurEnvoi": "L'enregistrement a échoué. Vérifiez les champs, puis réessayez.",
+    "erreurPathologies": "Cochez au moins une pathologie prise en charge.",
+    "erreurSpecialites": "Cochez au moins une spécialité.",
+    "blocIdentite": "Identité",
+    "blocContact": "Contact",
+    "blocLieu": "Lieu d'exercice",
+    "blocPathologies": "Pathologies prises en charge",
+    "blocPratique": "Pratique médicale",
+    "nom": "Nom et prénom",
+    "sexe": "Sexe",
+    "masculin": "Masculin",
+    "feminin": "Féminin",
+    "anneeNaissance": "Année de naissance",
+    "lieuNaissance": "Lieu de naissance",
+    "telephone": "Téléphone",
+    "autreTelephone": "Autre numéro",
+    "email": "Adresse e-mail",
+    "emailAideTradi": "Facultative. Sans adresse, le tradipraticien pourra figurer dans l'annuaire mais pas encore se connecter à son espace.",
+    "region": "Région",
+    "departement": "Département",
+    "arrondissement": "Arrondissement",
+    "localite": "Localité",
+    "quartier": "Quartier",
+    "districtSante": "District de santé",
+    "aireSante": "Aire de santé",
+    "etablissement": "Formation sanitaire",
+    "adresseCabinet": "Adresse du cabinet",
+    "numeroOrdre": "Numéro d'inscription à l'Ordre",
+    "experience": "Années d'expérience",
+    "pathologiesAide": "Cochez ce que le tradipraticien déclare soigner. C'est ce qu'affichera sa fiche, et ce qui permettra aux patients de le trouver.",
+    "autresPathologies": "Autres soins, absents de la liste",
+    "autresPathologiesExemple": "Ex. : morsure de scorpion, retour d'affection",
+    "specialitesAide": "Cochez les spécialités exercées par le médecin.",
+    "noteTradi": "La fiche part au comité scientifique. S'il la retient, le tradipraticien sera proposé dans l'annuaire avec les pathologies cochées.",
+    "noteMedecin": "La fiche part au comité scientifique. S'il la retient, le médecin recevra ses identifiants par e-mail ; son numéro d'ordre sera ensuite contrôlé.",
+    "envoyer": "Envoyer au comité scientifique",
+    "succes": "La fiche de {{nom}} est transmise au comité scientifique.",
+    "suiteAvecEmail": "Si le comité la retient, les identifiants de connexion partiront à {{email}}.",
+    "suiteSansEmail": "Sans adresse e-mail, le praticien ne recevra pas d'identifiants : s'il est retenu, il figurera dans l'annuaire, et une adresse pourra être ajoutée à son compte plus tard.",
+    "nonTransmise": "La fiche de {{nom}} est enregistrée, mais son envoi au comité scientifique a échoué. Prévenez la coordination : elle la retrouvera dans « Enrôlements reçus »."
   }
 }

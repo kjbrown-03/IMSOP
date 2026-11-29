@@ -397,6 +397,28 @@ model MedecinLocal {
   annuaireExperience      Int?
   annuairePresentation    String?
 
+  // --- Enrôlement sur le terrain par la coordination ---------------------------
+  // Ce que relevait le formulaire de cartographie des tradipraticiens, tenu
+  // jusqu'ici hors de la plateforme puis importé à la main. Tous facultatifs :
+  // le terrain ne les connaît pas toujours (60 % des tradipraticiens de
+  // l'Adamaoua n'avaient ni âge ni date de naissance), et un compte inscrit
+  // seul ne les a jamais.
+  sexe                    String?
+  // L'année seule : c'est souvent tout ce que le praticien sait de sa naissance.
+  anneeNaissance          Int?
+  lieuNaissance           String?
+  // Le découpage sanitaire, distinct de l'administratif : c'est sur lui que la
+  // coordination et le ministère suivent les praticiens.
+  districtSante           String?
+  aireSante               String?
+  // Pathologies déclarées par le tradipraticien, clés de
+  // lib/pathologiesTraditionnelles.js. Ce qu'il dit soigner, dans ses mots ;
+  // `annuaireSpecialites` en est la traduction sur laquelle l'annuaire cherche.
+  pathologies             String[]  @default([])
+  // Qui l'a enrôlé : le jour où une fiche est contestée, on sait à qui demander.
+  enroleParId             String?
+  enroleLe                DateTime?
+
   // Dossiers ou ce medecin a ete designe medecin traitant par le patient.
   dossiers          Dossier[]                   @relation("DossierMedecinTraitant")
   // Dossiers qu'il a lui-meme ouverts pour obtenir un second avis.
@@ -1117,4 +1139,38 @@ model PieceDemandePriseEnCharge {
   createdAt  DateTime             @default(now())
 
   @@index([demandeId])
+}
+
+// --- Enrôlement des praticiens de proximité ---------------------------------
+// Une fiche remplie sur la page publique d'enrôlement (sur le terrain ou par le
+// praticien lui-même). Ce n'est pas un compte : elle part au comité
+// scientifique, qui décide hors plateforme, et la coordination crée le compte
+// à partir de ces données quand le comité l'a retenue — le même circuit que
+// la candidature.
+//
+// `donnees` garde le formulaire tel que validé (enrolement.schema) : médecin
+// traitant et tradipraticien ne déclarent pas les mêmes choses, et la fiche
+// est relue telle quelle à la création du compte.
+model Enrolement {
+  id           String           @id @default(uuid())
+  role         Role
+  statut       StatutEnrolement @default(EN_ATTENTE)
+  fullName     String
+  phone        String
+  email        String?
+  donnees      Json
+  motifRefus   String?
+  compteUserId String?
+  traiteParId  String?
+  traiteLe     DateTime?
+  createdAt    DateTime         @default(now())
+
+  @@index([statut, createdAt])
+  @@index([phone])
+}
+
+enum StatutEnrolement {
+  EN_ATTENTE
+  COMPTE_CREE
+  REFUSEE
 }

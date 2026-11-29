@@ -57,6 +57,8 @@ const CoordinateurCandidatures = lazy(() => import('./pages/coordinateur/Coordin
 const CoordinateurSpecialites = lazy(() => import('./pages/coordinateur/CoordinateurSpecialites'))
 const CoordinateurPrisesEnCharge = lazy(() => import('./pages/coordinateur/CoordinateurPrisesEnCharge'))
 const CoordinateurMedecins = lazy(() => import('./pages/coordinateur/CoordinateurMedecins'))
+const CoordinateurEnrolements = lazy(() => import('./pages/coordinateur/CoordinateurEnrolements'))
+const Enrolement = lazy(() => import('./pages/public/Enrolement'))
 const Candidature = lazy(() => import('./pages/public/Candidature'))
 const CandidatureRedirection = lazy(() => import('./pages/public/Candidature').then((m) => ({ default: m.CandidatureRedirection })))
 const Confidentialite = lazy(() => import('./pages/public/Confidentialite'))
@@ -146,6 +148,7 @@ export default function App() {
       <Route path="/pour-medecins" element={<PourMedecins />} />
       {/* Formulaire de candidature envoyé par le comité scientifique : public,
           aucun compte n'existe encore. Deux variantes : specialiste | medecin. */}
+      <Route path="/enrolement" element={<Enrolement />} />
       <Route path="/candidature/medecin" element={<Candidature type="MEDECIN_LOCAL" />} />
       <Route path="/candidature/specialiste" element={<Candidature type="SPECIALISTE" />} />
       {/* Absorbe les variantes d'écriture du lien (majuscule, accent, pluriel).
@@ -348,6 +351,14 @@ export default function App() {
         element={
           <ProtectedRoute role={['COORDINATEUR', 'ADMIN']}>
             <CoordinateurMedecins />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/coordinateur/enrolements"
+        element={
+          <ProtectedRoute role={['COORDINATEUR', 'ADMIN']}>
+            <CoordinateurEnrolements />
           </ProtectedRoute>
         }
       />
