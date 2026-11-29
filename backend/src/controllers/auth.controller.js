@@ -10,6 +10,18 @@ const env = require('../config/env')
 const { motDePasseCorrespond } = require('../lib/motDePasse')
 const { estAdresseFictive } = require('../lib/mailer')
 
+// Les codes a usage unique (connexion, verification d'adresse, signature du
+// consentement, changement d'adresse) s'ecrivaient en clair dans les logs, a
+// cote de l'adresse, y compris en production. Quiconque lisait les logs pouvait
+// passer la double authentification d'un compte dont il avait le mot de passe,
+// ou valider a la place d'un patient la signature qui prouve son consentement.
+// En developpement, sans serveur de courriel, c'est le seul moyen de lire le
+// code : on le garde la, et nulle part ailleurs.
+function journaliserCodeEnDeveloppement(etiquette, destinataire, code) {
+  if (env.nodeEnv === 'production') return
+  console.log(`[${etiquette}] Code for ${destinataire}: ${code}`)
+}
+
 const ROLES_REQUIRING_2FA = new Set(['SPECIALISTE', 'MEDECIN_LOCAL', 'TRADIPRATICIEN', 'COORDINATEUR', 'ADMIN'])
 
 function hashToken(token) {
@@ -120,7 +132,7 @@ async function sendEmailVerificationCode(user) {
     },
   })
 
-  console.log(`[EMAIL_VERIFICATION] Code for ${user.email}: ${code}`)
+  journaliserCodeEnDeveloppement('EMAIL_VERIFICATION', user.email, code)
 
   // notify() records the notification then hands the SMTP round-trip off to the
   // background, so awaiting it does not slow registration down.
@@ -162,7 +174,7 @@ async function envoyerCodeConsentement(req, res) {
   })
 
   await notify(user.id, user.email, 'CONSENTEMENT_OTP', { name: user.fullName, code })
-  console.log(`[CONSENTEMENT] Code for ${user.email}: ${code}`)
+  journaliserCodeEnDeveloppement('CONSENTEMENT', user.email, code)
 
   // L'adresse n'est renvoyee que partiellement : l'ecran doit pouvoir dire ou
   // le code est parti sans etaler l'adresse complete a l'ecran.
@@ -222,7 +234,7 @@ async function issueTwoFactorChallenge(user) {
   })
 
   await notify(user.id, user.email, 'DEUX_FACTEURS', { name: user.fullName, code })
-  console.log(`[2FA] Code for ${user.email}: ${code}`)
+  journaliserCodeEnDeveloppement('2FA', user.email, code)
 
   return jwt.sign({ sub: user.id, purpose: '2fa' }, env.jwt.accessSecret, { expiresIn: '10m' })
 }
@@ -644,7 +656,7 @@ async function demanderChangementEmail(req, res) {
   })
 
   await notify(user.id, nouvelEmail, 'CHANGEMENT_EMAIL_CODE', { name: user.fullName, code })
-  console.log(`[CHANGEMENT_EMAIL] Code for ${nouvelEmail}: ${code}`)
+  journaliserCodeEnDeveloppement('CHANGEMENT_EMAIL', nouvelEmail, code)
 
   const jeton = jwt.sign(
     { sub: user.id, purpose: 'changement-email', email: nouvelEmail },
