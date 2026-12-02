@@ -107,7 +107,9 @@ const PATHOLOGIES_TRADITIONNELLES = [
 ]
 
 const GROUPES_PATHOLOGIES = [
-  { cle: 'general', fr: 'Généraliste', en: 'General' },
+  // Libellé choisi par l'auteur : « Généraliste » se lisait comme un titre de
+  // médecin, pas comme ce que soigne le tradipraticien.
+  { cle: 'general', fr: 'Pathologies prises en charge', en: 'Conditions treated' },
   { cle: 'infectieuses', fr: 'Fièvres et maladies infectieuses', en: 'Fevers and infections' },
   { cle: 'digestif', fr: 'Ventre et digestion', en: 'Stomach and digestion' },
   { cle: 'chroniques', fr: 'Tension, sucre, reins', en: 'Blood pressure, sugar, kidneys' },
