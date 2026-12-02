@@ -103,7 +103,7 @@ const PATHOLOGIES_TRADITIONNELLES = [
   // « Tout maladie » : la réponse de près d'un praticien sur quatre dans la
   // cartographie. Elle ne désigne aucune spécialité ; la médecine générale,
   // toujours ajoutée, suffit à le faire ressortir.
-  { cle: 'toutes_maladies', groupe: 'general', fr: 'Toutes maladies (généraliste)', en: 'All illnesses (general)', specialites: [] },
+  { cle: 'toutes_maladies', groupe: 'general', fr: 'Toutes les pathologies listées', en: 'All listed conditions', specialites: [] },
 ]
 
 const GROUPES_PATHOLOGIES = [
