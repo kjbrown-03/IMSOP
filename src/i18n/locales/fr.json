@@ -181,7 +181,9 @@
       "localDoctorTitle": "Médecin traitant",
       "localDoctorDesc": "Suivez vos patients et accompagnez leur demande de deuxième avis.",
       "tradipraticienTitle": "Tradipraticien",
-      "tradipraticienDesc": "Registre de vos patients, orientation et fiche d'annuaire."
+      "tradipraticienDesc": "Registre de vos patients, orientation et fiche d'annuaire.",
+      "minsanteTitle": "Ministère de la Santé",
+      "minsanteDesc": "Indicateurs nationaux de la médecine traditionnelle."
     },
     "loginPatient": {
       "heading": "Votre Santé,<br/>Notre Priorité.",

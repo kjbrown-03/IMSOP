@@ -40,6 +40,11 @@ export default function SelectionRole() {
       icon: 'health_and_safety',
       title: t('auth.roleSelection.coordinatorTitle'),
       description: t('auth.roleSelection.coordinatorDesc'),
+    },    {
+      to: '/connexion/minsante',
+      icon: 'account_balance',
+      title: t('auth.roleSelection.minsanteTitle'),
+      description: t('auth.roleSelection.minsanteDesc'),
     },
   ]
 

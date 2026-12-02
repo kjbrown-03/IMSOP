@@ -181,7 +181,9 @@
       "localDoctorTitle": "Treating doctor",
       "localDoctorDesc": "Follow your patients and support their second opinion request.",
       "tradipraticienTitle": "Traditional practitioner",
-      "tradipraticienDesc": "Patient register, referrals and directory listing."
+      "tradipraticienDesc": "Patient register, referrals and directory listing.",
+      "minsanteTitle": "Ministry of Health",
+      "minsanteDesc": "National indicators for traditional medicine."
     },
     "loginPatient": {
       "heading": "Your Health,<br/>Our Priority.",
