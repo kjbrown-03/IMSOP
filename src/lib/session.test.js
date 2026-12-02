@@ -193,6 +193,6 @@ describe('Sessions cloisonnées par rôle', () => {
   })
 
   test('la liste des rôles couvre tous les espaces de l\'application', () => {
-    expect(ROLES).toEqual(['PATIENT', 'SPECIALISTE', 'MEDECIN_LOCAL', 'TRADIPRATICIEN', 'COORDINATEUR', 'ADMIN'])
+    expect(ROLES).toEqual(['PATIENT', 'SPECIALISTE', 'MEDECIN_LOCAL', 'TRADIPRATICIEN', 'COORDINATEUR', 'ADMIN', 'MINSANTE'])
   })
 })

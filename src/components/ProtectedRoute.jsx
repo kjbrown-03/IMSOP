@@ -10,6 +10,7 @@ const LOGIN_ROUTES = {
   MEDECIN_LOCAL: '/connexion/medecin',
   TRADIPRATICIEN: '/connexion/tradipraticien',
   ADMIN: '/connexion/admin',
+  MINSANTE: '/connexion/minsante',
 }
 
 // `role` accepte un rôle ou une liste : la conversation sécurisée est partagée

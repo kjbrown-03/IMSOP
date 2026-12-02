@@ -14,6 +14,9 @@ import { ArrowLeft, Sun, Moon } from 'lucide-react';
 // redirects back, which login page (and which required role) the click
 // came from - see oauth.controller.js.
 function getSocialIcons(role) {
+  // La connexion Google ne connaît pas le rôle MINSANTE (oauth.controller.js) :
+  // le bouton mènerait à une erreur. Ce compte est créé à la main, par script.
+  if (role === 'MINSANTE') return [];
   return [
     {
       id: 'google',
@@ -54,6 +57,7 @@ const ROLE_IMAGES = {
   TRADIPRATICIEN: '/tradipraticien-decor.jpg',
   COORDINATEUR: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80',
   ADMIN: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80',
+  MINSANTE: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80',
 };
 
 const ROLE_LINKS = {
@@ -69,6 +73,7 @@ const ROLE_LINKS = {
   TRADIPRATICIEN: { forgotLink: '/mot-de-passe-oublie', createLink: '/enrolement/tradipraticien' },
   COORDINATEUR: { forgotLink: '/mot-de-passe-oublie', createLink: null },
   ADMIN: { forgotLink: '/mot-de-passe-oublie', createLink: null },
+  MINSANTE: { forgotLink: '/mot-de-passe-oublie', createLink: null },
 };
 
 const AnimatedLogin = ({ role = 'PATIENT' }) => {
@@ -173,6 +178,7 @@ const AnimatedLogin = ({ role = 'PATIENT' }) => {
             </div>
 
             {/* Social Logins */}
+            {socialIcons.length > 0 && (<>
             <div className="flex items-center justify-center mb-8">
               <ul className="flex gap-4">
                 {socialIcons.map((social) => (
@@ -200,6 +206,7 @@ const AnimatedLogin = ({ role = 'PATIENT' }) => {
               </span>
               <div className="flex-grow border-t border-[var(--color-border)]"></div>
             </div>
+            </>)}
 
             {(error || oauthError) && (
               <div className="mb-4 bg-red-500/10 border border-red-500/50 text-red-500 text-sm rounded-lg px-4 py-3 text-center">

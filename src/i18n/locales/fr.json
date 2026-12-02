@@ -305,6 +305,10 @@
           "subtitle": "Tenez le registre de vos patients et orientez-les quand il le faut.",
           "newAccount": "Pas encore dans le réseau ?",
           "createAccount": "Déposer une candidature"
+        },
+        "MINSANTE": {
+          "title": "Espace Ministère de la Santé",
+          "subtitle": "Indicateurs nationaux de la médecine traditionnelle."
         }
       },
       "allerEspace": {
@@ -1086,7 +1090,12 @@
     "tradipraticienNav": {
       "registre": "Registre des patients",
       "annuaire": "Annuaire",
-      "profil": "Mon compte"
+      "profil": "Mon compte",
+      "indicateurs": "Mon tableau de bord"
+    },
+    "minsanteNav": {
+      "dashboard": "Indicateurs nationaux",
+      "annuaire": "Annuaire (démonstration)"
     }
   },
   "consentement": {
@@ -2229,6 +2238,85 @@
     "accroches": {
       "TRADIPRATICIEN": "Faites connaître les soins que vous pratiquez, pour que les patients de votre région puissent vous trouver.",
       "MEDECIN_LOCAL": "Rejoignez l'annuaire des médecins de proximité et accompagnez vos patients vers un deuxième avis."
+    }
+  },
+  "graphiques": {
+    "voirTableau": "Tableau",
+    "voirGraphique": "Graphique"
+  },
+  "indicateurs": {
+    "chargement": "Chargement des indicateurs…",
+    "erreur": "Impossible de charger les indicateurs.",
+    "aucuneDonnee": "Pas encore de données.",
+    "hommes": "Hommes",
+    "femmes": "Femmes",
+    "versHopital": "Vers l'hôpital",
+    "versConfrere": "Vers un confrère",
+    "total": "Patients enregistrés",
+    "parMois": "Nouveaux patients par mois",
+    "douzeMois": "Douze derniers mois, mois en cours compris",
+    "mois": "Mois",
+    "nouveaux": "Nouveaux patients",
+    "patients": "patients",
+    "sexe": "Répartition par sexe",
+    "pyramide": "Pyramide des âges",
+    "pyramideNote": "Âges déclarés au registre, par tranche de dix ans",
+    "agesSexe": "Âges et sexe des patients",
+    "tranche": "Tranche d'âge",
+    "referencesParMois": "Patients orientés, par mois et par destination",
+    "referencesNote": "Quand le traitement traditionnel n'a pas suffi",
+    "paysOrigine": "Pays d'origine des patients",
+    "paysNote": "Les dix premiers ; les orthographes voisines sont regroupées",
+    "pays": "Pays",
+    "ville": "Ville",
+    "autres": "Autres",
+    "therapeutiques": "Thérapeutiques les plus utilisées",
+    "therapeutiquesNote": "Une fiche peut citer plusieurs remèdes ; chacun compte une fois",
+    "therapeutique": "Thérapeutique",
+    "citations": "Citations",
+    "tauxReference": "Taux de référence",
+    "tauxReferenceNote": "Part des patients orientés vers l'hôpital ou un confrère",
+    "referesSur": "{{referes}} patients orientés sur {{total}}",
+    "praticiens": "Tradipraticiens sur la plateforme",
+    "praticiensNote": "De l'inscription à la visibilité dans l'annuaire",
+    "etape": "Étape",
+    "tradipraticiens": "Tradipraticiens",
+    "tradipraticien": "Tradipraticien",
+    "inscrits": "Inscrits",
+    "habilites": "Habilités",
+    "retenusComite": "Retenus par le comité",
+    "visibles": "Visibles dans l'annuaire",
+    "geographie": "Répartition géographique des tradipraticiens",
+    "geographieNote": "Anneau intérieur : pays · anneau extérieur : villes",
+    "nonRenseigne": "Non renseigné",
+    "candidatures": "Candidatures de tradipraticiens",
+    "candidaturesNote": "Des candidatures reçues aux candidatures retenues",
+    "candidaturesCol": "Candidatures",
+    "recues": "Reçues",
+    "refusees": "Refusées",
+    "enAttente": "En attente",
+    "retenues": "Retenues",
+    "plusActifs": "Tradipraticiens les plus actifs (au moins {{seuil}} nouveaux patients par mois)",
+    "plusActifsNote": "Classés par nouveaux patients enregistrés dans le mois · {{actifs}} au-dessus du seuil de {{seuil}}",
+    "seuil": "Seuil : {{seuil}}",
+    "actif": "actif",
+    "statut": "Statut",
+    "aucunPatientMois": "Aucun patient enregistré ce mois-ci.",
+    "moisPrecedent": "Mois précédent",
+    "moisSuivant": "Mois suivant",
+    "uniteGaufre_one": "chaque carré = {{count}} patient",
+    "uniteGaufre_other": "chaque carré = {{count}} patients",
+    "tradi": {
+      "titre": "Mon tableau de bord",
+      "sousTitre": "Ce que dit votre registre de patients. Vous seul voyez ces chiffres.",
+      "totalNote": "Depuis l'ouverture de votre registre",
+      "vide": "Votre registre est encore vide : vos indicateurs apparaîtront dès le premier patient enregistré.",
+      "allerRegistre": "Ouvrir le registre"
+    },
+    "minsante": {
+      "titre": "Médecine traditionnelle — indicateurs nationaux",
+      "sousTitre": "Chiffres agrégés sur tous les tradipraticiens. Aucun nom de patient, aucun diagnostic.",
+      "totalNote": "Tous registres de tradipraticiens confondus"
     }
   }
 }

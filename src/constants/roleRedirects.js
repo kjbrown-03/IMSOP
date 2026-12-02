@@ -8,4 +8,5 @@ export const ROLE_REDIRECTS = {
   TRADIPRATICIEN: '/tradipraticien/registre',
   COORDINATEUR: '/coordinateur/tableau-de-bord',
   ADMIN: '/admin/tableau-de-bord',
+  MINSANTE: '/minsante/tableau-de-bord',
 }

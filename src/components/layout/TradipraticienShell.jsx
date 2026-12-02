@@ -1,4 +1,4 @@
-import { BookOpen, MapPin, NotebookPen, User } from 'lucide-react'
+import { BarChart3, BookOpen, MapPin, NotebookPen, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import DashboardShell from './DashboardShell'
 
@@ -10,6 +10,7 @@ export default function TradipraticienShell({ children }) {
   const { t } = useTranslation()
   const links = [
     { to: '/tradipraticien/tutoriel', label: t('shell.tutorial'), icon: <BookOpen className="w-5 h-5" /> },
+    { to: '/tradipraticien/indicateurs', label: t('shell.tradipraticienNav.indicateurs'), icon: <BarChart3 className="w-5 h-5" /> },
     { to: '/tradipraticien/registre', label: t('shell.tradipraticienNav.registre'), icon: <NotebookPen className="w-5 h-5" /> },
     { to: '/tradipraticien/annuaire', label: t('shell.tradipraticienNav.annuaire'), icon: <MapPin className="w-5 h-5" /> },
     { to: '/tradipraticien/profil', label: t('shell.tradipraticienNav.profil'), icon: <User className="w-5 h-5" /> },

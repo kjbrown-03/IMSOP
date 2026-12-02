@@ -305,6 +305,10 @@
           "subtitle": "Keep your patient register and refer patients when needed.",
           "newAccount": "Not in the network yet?",
           "createAccount": "Apply"
+        },
+        "MINSANTE": {
+          "title": "Ministry of Health Area",
+          "subtitle": "National indicators for traditional medicine."
         }
       },
       "allerEspace": {
@@ -1086,7 +1090,12 @@
     "tradipraticienNav": {
       "registre": "Patient register",
       "annuaire": "Directory",
-      "profil": "My account"
+      "profil": "My account",
+      "indicateurs": "My dashboard"
+    },
+    "minsanteNav": {
+      "dashboard": "National indicators",
+      "annuaire": "Directory (demo)"
     }
   },
   "consentement": {
@@ -2229,6 +2238,85 @@
     "accroches": {
       "TRADIPRATICIEN": "Make the care you provide known, so that patients in your region can find you.",
       "MEDECIN_LOCAL": "Join the directory of local doctors and guide your patients towards a second opinion."
+    }
+  },
+  "graphiques": {
+    "voirTableau": "Table",
+    "voirGraphique": "Chart"
+  },
+  "indicateurs": {
+    "chargement": "Loading indicators…",
+    "erreur": "Could not load the indicators.",
+    "aucuneDonnee": "No data yet.",
+    "hommes": "Men",
+    "femmes": "Women",
+    "versHopital": "To hospital",
+    "versConfrere": "To a fellow practitioner",
+    "total": "Registered patients",
+    "parMois": "New patients per month",
+    "douzeMois": "Last twelve months, current month included",
+    "mois": "Month",
+    "nouveaux": "New patients",
+    "patients": "patients",
+    "sexe": "Breakdown by sex",
+    "pyramide": "Age pyramid",
+    "pyramideNote": "Ages recorded in the register, in ten-year bands",
+    "agesSexe": "Patients' age and sex",
+    "tranche": "Age band",
+    "referencesParMois": "Referred patients, by month and destination",
+    "referencesNote": "When traditional treatment was not enough",
+    "paysOrigine": "Patients' country of origin",
+    "paysNote": "Top ten; similar spellings are merged",
+    "pays": "Country",
+    "ville": "City",
+    "autres": "Other",
+    "therapeutiques": "Most used therapies",
+    "therapeutiquesNote": "A record may list several remedies; each counts once",
+    "therapeutique": "Therapy",
+    "citations": "Mentions",
+    "tauxReference": "Referral rate",
+    "tauxReferenceNote": "Share of patients referred to a hospital or a fellow practitioner",
+    "referesSur": "{{referes}} patients referred out of {{total}}",
+    "praticiens": "Traditional practitioners on the platform",
+    "praticiensNote": "From sign-up to directory visibility",
+    "etape": "Stage",
+    "tradipraticiens": "Practitioners",
+    "tradipraticien": "Practitioner",
+    "inscrits": "Registered",
+    "habilites": "Licensed",
+    "retenusComite": "Approved by the committee",
+    "visibles": "Listed in the directory",
+    "geographie": "Where practitioners are based",
+    "geographieNote": "Inner ring: country · outer ring: cities",
+    "nonRenseigne": "Not specified",
+    "candidatures": "Practitioner applications",
+    "candidaturesNote": "From applications received to applications accepted",
+    "candidaturesCol": "Applications",
+    "recues": "Received",
+    "refusees": "Rejected",
+    "enAttente": "Pending",
+    "retenues": "Accepted",
+    "plusActifs": "Most active practitioners (at least {{seuil}} new patients a month)",
+    "plusActifsNote": "Ranked by new patients registered in the month · {{actifs}} above the threshold of {{seuil}}",
+    "seuil": "Threshold: {{seuil}}",
+    "actif": "active",
+    "statut": "Status",
+    "aucunPatientMois": "No patient registered this month.",
+    "moisPrecedent": "Previous month",
+    "moisSuivant": "Next month",
+    "uniteGaufre_one": "each square = {{count}} patient",
+    "uniteGaufre_other": "each square = {{count}} patients",
+    "tradi": {
+      "titre": "My dashboard",
+      "sousTitre": "What your patient register shows. Only you can see these figures.",
+      "totalNote": "Since your register was opened",
+      "vide": "Your register is still empty: your indicators will appear with the first registered patient.",
+      "allerRegistre": "Open the register"
+    },
+    "minsante": {
+      "titre": "Traditional medicine — national indicators",
+      "sousTitre": "Figures aggregated across all practitioners. No patient names, no diagnoses.",
+      "totalNote": "All practitioners' registers combined"
     }
   }
 }

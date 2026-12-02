@@ -282,3 +282,58 @@ select.appearance-none {
 select.appearance-none::-ms-expand {
   display: none;
 }
+
+/* --- Graphiques des tableaux de bord -------------------------------------
+ * Palette catégorielle validée pour le daltonisme (ordre fixe : c'est l'ordre
+ * qui garantit l'écart entre couleurs voisines). Le mode sombre a ses propres
+ * teintes, choisies pour le fond sombre — pas une simple inversion.
+ */
+.graphiques {
+  --serie-1: #257de0;
+  --serie-2: #f47230;
+  --serie-3: #00b894;
+  --serie-4: #f2a600;
+  --serie-5: #ee7fac;
+  --serie-6: #008a17;
+  --serie-7: #6a4ce2;
+  --serie-8: #ec4647;
+  --seq-1: #cce3fd;
+  --seq-2: #9dc8f7;
+  --seq-3: #6aabf1;
+  --seq-4: #338ced;
+  --seq-5: #2370cd;
+  --seq-6: #1757ac;
+  --seq-7: #0e3d7e;
+  --surface-graphique: #ffffff;
+  --grille: #e5e7eb;
+  --axe: #9ca3af;
+  --encre: #191919;
+  --encre-2: #666666;
+  --neutre: #d1d5db;
+  /* Texte posé sur les teintes séquentielles foncées (5 à 7). */
+  --sur-fonce: #ffffff;
+}
+.dark .graphiques {
+  --serie-1: #338ced;
+  --serie-2: #e76624;
+  --serie-3: #00a888;
+  --serie-4: #d28e05;
+  --serie-5: #e24d8b;
+  --serie-6: #0aac23;
+  --serie-7: #9887ef;
+  --serie-8: #eb6263;
+  --seq-1: #0e3d7e;
+  --seq-2: #0f4a96;
+  --seq-3: #1757ac;
+  --seq-4: #2370cd;
+  --seq-5: #338ced;
+  --seq-6: #6aabf1;
+  --seq-7: #9dc8f7;
+  --surface-graphique: #171717;
+  --grille: #2f2f2f;
+  --axe: #6b6b6b;
+  --encre: #efefef;
+  --encre-2: #9c9c9c;
+  --neutre: #404040;
+  --sur-fonce: #111111;
+}

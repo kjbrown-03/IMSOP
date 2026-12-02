@@ -292,7 +292,9 @@ export default function AnnuaireResultats() {
    * evite seulement d'afficher un bouton qui echouerait.
    */
   const roleSimulation = useMemo(
-    () => ['COORDINATEUR', 'ADMIN'].find((r) => lireSession(r)?.accessToken) ?? null,
+    // MINSANTE : présentation au ministère du 3 décembre 2026 — À RETIRER
+    // ensuite, en même temps que dans annuaire.controller.js (ROLES_SIMULATION).
+    () => ['COORDINATEUR', 'ADMIN', 'MINSANTE'].find((r) => lireSession(r)?.accessToken) ?? null,
     [],
   )
   const peutSimuler = import.meta.env.DEV || Boolean(roleSimulation)

@@ -410,7 +410,10 @@ async function initierPaiement(req, res) {
  * contrepartie d'un point d'entree qui donne acces a des coordonnees sans
  * paiement : on doit pouvoir dire qui s'en est servi, et quand.
  */
-const ROLES_SIMULATION = ['COORDINATEUR', 'ADMIN']
+// MINSANTE : ajouté pour la présentation au ministère du 3 décembre 2026, afin
+// de montrer le déblocage d'une fiche sans payer. À RETIRER après la
+// présentation — le ministère n'a pas à obtenir des coordonnées gratuitement.
+const ROLES_SIMULATION = ['COORDINATEUR', 'ADMIN', 'MINSANTE']
 
 async function simulerPaiement(req, res) {
   // Jeton presente mais rejete : on repond 401 pour que le navigateur renouvelle

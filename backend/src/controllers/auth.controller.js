@@ -22,7 +22,7 @@ function journaliserCodeEnDeveloppement(etiquette, destinataire, code) {
   console.log(`[${etiquette}] Code for ${destinataire}: ${code}`)
 }
 
-const ROLES_REQUIRING_2FA = new Set(['SPECIALISTE', 'MEDECIN_LOCAL', 'TRADIPRATICIEN', 'COORDINATEUR', 'ADMIN'])
+const ROLES_REQUIRING_2FA = new Set(['SPECIALISTE', 'MEDECIN_LOCAL', 'TRADIPRATICIEN', 'COORDINATEUR', 'ADMIN', 'MINSANTE'])
 
 function hashToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex')

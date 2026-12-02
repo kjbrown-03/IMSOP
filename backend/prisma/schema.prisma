@@ -24,6 +24,9 @@ enum Role {
   TRADIPRATICIEN
   COORDINATEUR
   ADMIN
+  // Ministère de la Santé publique : lecture seule, chiffres agrégés de la
+  // médecine traditionnelle. Ne voit jamais une fiche patient, ni un dossier.
+  MINSANTE
 }
 
 // Un témoignage publié sur le site public engage l'image de personnes réelles
@@ -1057,9 +1060,13 @@ model Specialite {
 // --- Registre des patients du tradipraticien --------------------------------
 // Le carnet de consultation du tradipraticien, tenu dans son espace. Ces
 // patients n'ont pas de compte IMSOP et n'en auront peut-etre jamais : ce
-// registre ne cree aucun dossier, ne declenche aucun paiement, et n'est lu par
-// personne d'autre que le praticien qui l'a ecrit. La coordination n'y a pas
-// acces : ce n'est pas un dossier de la plateforme, c'est le sien.
+// registre ne cree aucun dossier, ne declenche aucun paiement, et aucune fiche
+// n'est lue par personne d'autre que le praticien qui l'a ecrite. La
+// coordination n'y a pas acces : ce n'est pas un dossier de la plateforme.
+//
+// Seule exception, et elle ne porte que sur des DECOMPTES : le role MINSANTE voit
+// des totaux nationaux (sexe, ages, pays, therapeutiques, references). Jamais
+// un nom, jamais un diagnostic, jamais une ligne — voir indicateurs.controller.
 
 enum Sexe {
   MASCULIN
